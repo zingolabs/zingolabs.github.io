@@ -1,7 +1,7 @@
 ---
 title: 'Inside Zingo’s Development: A deep dive into the architecture '
 description: ''
-pubDate: 'Jul 08 2022'
+pubDate: 'August 19 2025'
 type: interview
 ---
 
