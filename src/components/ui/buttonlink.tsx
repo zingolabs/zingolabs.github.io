@@ -3,7 +3,7 @@ import { Button } from "./button";
 
 export interface LinkProps extends React.ComponentProps<"button"> {
 	href: string;
-	children: React.ReactNode;
+	children?: React.ReactNode;
 }
 
 const Link: React.FC<LinkProps> = ({ href, children, ...props }) => {
