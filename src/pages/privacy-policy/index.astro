@@ -1,0 +1,101 @@
+---
+import BaseHead from "@/components/BaseHead.astro";
+import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
+import { SITE_DESCRIPTION, SITE_TITLE } from "@/consts";
+import "@/styles/global.css";
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+	</head>
+	<body class="min-h-screen">
+		<Header />
+		<main class="min-h-screen">
+			<h1>Privacy policy</h1>
+			<h3>What this app is</h3>
+			<p>
+				<strong>Zingo!</strong> is a self-custody wallet. You control your private
+				keys; we cannot access your funds or shielded memos.
+			</p>
+
+			<h3>Data we collect</h3>
+
+			<p>
+				No account data: We don’t require name, email, or phone to create a
+				wallet.
+			</p>
+
+			<p>
+				<strong>On-device keys:</strong> Private keys, recovery phrases, and transaction
+				notes stay on your device and are never sent to us.
+			</p>
+			<p>
+				<strong>Diagnostics (optional):</strong> If enabled, the app may send anonymized
+				crash or performance data (e.g., app version, device model).
+			</p>
+
+			<p>
+				<strong>Support emails (user-initiated):</strong> If you contact support,
+				we receive the information you include solely to respond.
+			</p>
+			<h3>Network & third parties</h3>
+
+			<p>
+				<strong>Blockchain & servers:</strong> To operate, the app connects to Zcash
+				nodes/lightwallet servers (e.g., lightwalletd, zainod). These services see
+				typical network metadata (IP, timestamps). They are governed by their own
+				policies.
+			</p>
+
+			<p>
+				<strong>Exchanges / services you choose to use:</strong> If you interact
+				with third-party services, their terms and privacy policies apply.
+			</p>
+
+			<h3>Data sharing</h3>
+			We don’t sell or rent personal data. We share only to comply with law, protect
+			our rights/users, or with your explicit direction.
+
+			<h3>Retention</h3>
+			Diagnostics (if any) are retained only as long as needed for troubleshooting
+			and service improvement. Support emails are kept only to resolve your case
+			unless law requires longer retention.
+
+			<h3>Your choices</h3>
+
+			Use the app without analytics. Delete the app to remove on-device data;
+			keep your recovery phrase to restore elsewhere. Contact us to delete
+			support communications.
+
+			<h3>Security</h3>
+			We use industry-standard encryption and OS-level key storage. No method is
+			100% secure; protect your device and recovery phrase.
+
+			<h3>Children</h3>
+			The app isn’t directed to children; minimum-age rules in your country may apply.
+
+			<h3>Changes</h3>
+
+			We’ll update this policy as needed and post the new effective date here.
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	h1 {
+		margin-bottom: 1rem;
+		font-weight: bolder;
+	}
+	h2,
+	h3 {
+		margin-bottom: 0.5rem;
+		font-weight: bolder;
+	}
+	p {
+		margin-bottom: 0.5rem;
+	}
+</style>
