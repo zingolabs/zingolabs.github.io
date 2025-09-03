@@ -1,0 +1,113 @@
+---
+import BaseHead from "@/components/BaseHead.astro";
+import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
+import { SITE_DESCRIPTION, SITE_TITLE } from "@/consts";
+import "@/styles/global.css";
+import { Button } from "@/components/ui/button";
+import Background from "@/components/ui/Background/background.astro";
+import { Link } from "@/components/ui/buttonlink";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead title={`Legacy Zingo - ${SITE_TITLE}`} description="Legacy version of Zingo wallet - A privacy-focused Zcash wallet" />
+  </head>
+  <body class="min-h-dvh flex flex-col">
+    <Background />
+    <Header />
+    <main
+      class="flex flex-col items-center justify-center gap-6 lg:gap-10 pt-28 md:pt-50 pb-12 lg:pb-50 flex-grow max-w-5xl mx-auto px-4"
+    >
+      <div class="text-center space-y-8">
+        <h1
+          class="animate-rise text-center font-black text-4xl md:text-5xl lg:text-6xl leading-tight tracking-tight"
+        >
+          Download Legacy Zingo 
+        </h1>
+        
+        <p
+          class="animate-[rise_.6s_ease-out_.12s_both] font-bold  delay-300 text-gray-600 text-lg md:text-2xl max-w-2xl mx-auto"
+        >
+          A new Zingo is being developed. You can access the previous version here:
+        </p>
+      </div>
+
+      <!-- Download Badges -->
+      <div
+        class="animate-[scale-in_.6s_ease-out_.12s_both] delay-500 flex flex-col md:flex-row items-center justify-center gap-4 mt-8"
+      >
+        <!-- App Store Badge -->
+        <a 
+          href="https://apps.apple.com/us/app/zingo/id1668209531"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-block hover:opacity-90 transition-opacity"
+        >
+          <div class="bg-black text-white px-6 py-3 rounded-lg flex items-center gap-3 min-w-[180px]">
+            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+            </svg>
+            <div class="flex flex-col">
+              <span class="text-xs">Download on the</span>
+              <span class="text-lg font-semibold -mt-1">App Store</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Google Play Badge -->
+        <a 
+          href="https://play.google.com/store/apps/details?id=org.ZingoLabs.Zingo&hl=es"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-block hover:opacity-90 transition-opacity"
+        >
+          <div class="bg-black text-white px-6 py-3 rounded-lg flex items-center gap-3 min-w-[180px]">
+            <svg class="w-8 h-8" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M3.6 3.7c-.2.2-.3.5-.3.9v15c0 .4.1.7.3.9l.1.1L13.4 12l-9.8-8.3z"/>
+              <path fill="#34A853" d="M17 15.6l-3.6-3.6v-.1l3.6-3.6.1.1 4.2 2.4c1.2.7 1.2 1.8 0 2.5l-4.3 2.3z"/>
+              <path fill="#FBBC04" d="M17.1 15.7L13.4 12 3.6 21.8c.4.4 1 .5 1.7.1l11.8-6.2"/>
+              <path fill="#EA4335" d="M17.1 8.3L5.3 2.2c-.7-.4-1.3-.3-1.7.1L13.4 12l3.7-3.7z"/>
+            </svg>
+            <div class="flex flex-col">
+              <span class="text-xs">GET IT ON</span>
+              <span class="text-lg font-semibold -mt-1">Google Play</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- GitHub Badge -->
+        <a 
+          href="https://github.com/zingolabs/zingo-mobile"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-block hover:opacity-90 transition-opacity"
+        >
+          <div class="bg-black text-white px-6 py-3 rounded-lg flex items-center gap-3 min-w-[180px]">
+            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z"/>
+            </svg>
+            <div class="flex flex-col">
+              <span class="text-lg font-semibold">GitHub</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+     
+
+      <!-- Back to new version -->
+      <div class="animate-[scale-in_.6s_ease-out_.12s_both] delay-1000 mt-8">
+        <Link 
+          href="/zingo"
+          variant="outline"
+        >
+          ← Back to Latest Version
+        </Link>
+      </div>
+    </main>
+
+    <Footer />
+  </body>
+</html>

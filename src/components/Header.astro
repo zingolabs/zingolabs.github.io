@@ -1,11 +1,13 @@
 ---
-import { SITE_TITLE } from "../consts";
-import { SunMediumIcon } from "lucide-react";
 import Icon from "./ui/Icon.astro";
+
+const pathname = Astro.url.pathname;
+const isBlogActive = pathname.includes('/zingo/blog');
+const isLegacyActive = pathname === '/zingo/legacy';
 ---
 
-<header class="z-50 mx-2 md:mx-20">
-	<nav class="p-3 md:p-6 flex items-center justify-between">
+<header class="z-50 px-4 mx-auto w-full">
+	<nav class="p-3 md:p-6 flex items-center justify-between lg:max-w-3xl mx-auto">
 		<h2 class="flex items-center gap-1 leading-none text-lg">
 			<Icon
 				viewBox="0 0 36 36"
@@ -15,12 +17,12 @@ import Icon from "./ui/Icon.astro";
 			/>
 			<a href="/zingo" class="font-serif align-middle leading-none">ZINGO</a>
 		</h2>
-		<div class="flex items-center gap-3 md:gap-5 font-bold leading-none">
+		<div class="flex text-xs lg:text-[16px] items-center gap-3 md:gap-8 font-bold leading-none">
 			<a
-				class="inline-flex items-center leading-none"
-				href="/zingo/blog/inside-zingo-development">blog</a
+				class={`inline-flex items-center leading-none hover:opacity-80 ${isBlogActive ? 'underline' : ''}`}
+				href="/zingo/blog/inside-zingo-development">Blog</a
 			>
-			<a class="inline-flex items-center leading-none" href="#">legacy zingo</a>
+			<a class={`inline-flex items-center leading-none hover:opacity-80 ${isLegacyActive ? 'underline' : ''}`} href="/zingo/legacy">Legacy Zingo</a>
 			<a
 				href="https://github.com/zingolabs"
 				target="_blank"
@@ -28,26 +30,8 @@ import Icon from "./ui/Icon.astro";
 				class="inline-flex items-center gap-2 leading-none"
 			>
 				<span class="sr-only">Go to Zingolabs's GitHub org</span>
-				<Icon name="github" variant="outline" class="w-6 h-6 align-middle" />
+				<Icon name="github" variant="outline" class="w-6 h-6 align-middle hover:opacity-80" />
 			</a>
 		</div>
 	</nav>
 </header>
-<style>
-	/* TODO: Convert these styles into tailwind styles */
-	h2 {
-		margin: 0;
-		font-size: 1em;
-	}
-
-	nav {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-	}
-	@media (max-width: 720px) {
-		.social-links {
-			display: none;
-		}
-	}
-</style>

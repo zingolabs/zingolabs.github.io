@@ -3,31 +3,157 @@
 ---
 
 <div
-	class="absolute inset-0 -z-10 isolate pointer-events-none overflow-y-visible overflow-x-clip"
+	id="bg-container"
+	class="absolute inset-0 -z-10 isolate pointer-events-none overflow-hidden w-full"
 	aria-hidden="true"
 >
+	<!-- Mouse glow effect -->
+	<div
+		id="mouse-glow"
+		class="absolute w-[700px] h-[600px] rounded-full opacity-0 pointer-events-none"
+		style="background: radial-gradient(circle, rgba(181, 255, 32, 0.15) 0%, rgba(181, 255, 32, 0.05) 40%, transparent 70%); filter: blur(40px); transform: translate(-50%, -50%);"
+	>
+	</div>
+
 	<!-- Unblurred art -->
 	<svg
-		class="absolute left-1/2 -translate-x-1/2 top-1/8 w-[min(90vw,900px)] h-auto"
+		id="bg-svg"
+		class="absolute left-1/3  top-1/8 w-[min(90vw,900px)] h-auto"
+		style="will-change: transform;"
 		viewBox="0 0 704 356"
 		xmlns="http://www.w3.org/2000/svg"
 	>
 		<path
+			id="path1"
 			d="M384.273 290.956C323.863 253.057 -67.197 64.3471 11.1447 15.1986C89.4864 -33.95 605.745 55.8306 666.155 93.7296C726.565 131.629 712.029 202.195 633.687 251.343C555.345 300.492 444.683 328.855 384.273 290.956Z"
 			fill="#B5FF20"></path>
 		<path
+			id="path2"
 			d="M116.778 65.633C170.296 46.2483 270.013 47.6886 326.42 108.982C382.828 170.276 385.17 235.679 331.652 255.064C278.134 274.449 125.36 255.581 68.9527 194.287C12.545 132.994 63.2593 85.0178 116.778 65.633Z"
 			fill="#7DFF20"
 			style="mix-blend-mode:screen"></path>
 		<path
+			id="path3"
 			d="M231.34 193.246C287.853 187.065 332.574 178.125 348.995 237.213C365.415 296.301 332.914 349.212 276.401 355.394C219.888 361.575 160.764 318.685 144.343 259.597C127.922 200.509 174.827 199.428 231.34 193.246Z"
 			fill="#C7FF7D"></path>
 	</svg>
 
 	<div
+		id="bg-blur"
 		class="absolute -inset-[0px]
          bg-[#4FFF4F]/[.04] backdrop-blur-[180px]
          [mask-image:linear-gradient(180deg,black_0%,black_85%,transparent_100%)]"
+		style="will-change: transform;"
 	>
 	</div>
 </div>
+
+<style>
+	#bg-svg path {
+		transition: fill 0.3s ease;
+	}
+	
+	#mouse-glow {
+		transition: opacity 0.3s ease;
+	}
+	
+	body:hover #mouse-glow {
+		opacity: 1;
+	}
+</style>
+
+<script>
+	const bgSvg = document.getElementById('bg-svg') as HTMLElement | null;
+	const bgBlur = document.getElementById('bg-blur') as HTMLElement | null;
+	const mouseGlow = document.getElementById('mouse-glow') as HTMLElement | null;
+	
+	if (bgSvg && bgBlur && mouseGlow) {
+		let mouseX = 0;
+		let mouseY = 0;
+		let currentX = 0;
+		let currentY = 0;
+		let glowX = window.innerWidth / 2;
+		let glowY = window.innerHeight / 2;
+		let currentGlowX = window.innerWidth / 2;
+		let currentGlowY = window.innerHeight / 2;
+		
+		function updatePosition() {
+			if (!bgSvg || !bgBlur || !mouseGlow) return;
+			
+			// Smooth interpolation for background elements
+			const diffX = mouseX - currentX;
+			const diffY = mouseY - currentY;
+			
+			currentX += diffX * 0.08;
+			currentY += diffY * 0.08;
+			
+			// Calculate transforms with enhanced movement
+			const translateX = currentX * 100;
+			const translateY = currentY * 80;
+			const rotateX = currentY * 10;
+			const rotateY = currentX * 10;
+			const rotateZ = currentX * 15;
+			const scale = 1 + (Math.abs(currentX) + Math.abs(currentY)) * 0.2;
+			
+			// Apply 3D transforms to SVG (adjusted for left-1/3 positioning)
+			bgSvg.style.transform = `
+				translate(${translateX}px, ${translateY}px) 
+				perspective(1200px)
+				rotateX(${rotateX}deg) 
+				rotateY(${rotateY}deg) 
+				rotateZ(${rotateZ}deg) 
+				scale(${scale})
+			`;
+			
+			// Parallax blur layer with different speed
+			bgBlur.style.transform = `
+				translate(${translateX * 0.6}px, ${translateY * 0.6}px) 
+				scale(${1 + (Math.abs(currentX) + Math.abs(currentY)) * 0.1})
+			`;
+			
+			// Update mouse glow position with smooth following
+			const glowDiffX = glowX - currentGlowX;
+			const glowDiffY = glowY - currentGlowY;
+			
+			currentGlowX += glowDiffX * 0.15;
+			currentGlowY += glowDiffY * 0.15;
+			
+			mouseGlow.style.left = `${currentGlowX}px`;
+			mouseGlow.style.top = `${currentGlowY}px`;
+			
+			requestAnimationFrame(updatePosition);
+		}
+		
+		function handleMouseMove(e: MouseEvent) {
+			const windowWidth = window.innerWidth;
+			const windowHeight = window.innerHeight;
+			
+			// Normalize mouse position to -1 to 1
+			mouseX = (e.clientX / windowWidth - 0.5) * 2;
+			mouseY = (e.clientY / windowHeight - 0.5) * 2;
+			
+			// Update glow target position directly from mouse coordinates
+			glowX = e.clientX;
+			glowY = e.clientY;
+			
+			// Make glow visible
+			if (mouseGlow) mouseGlow.style.opacity = '1';
+		}
+		
+		function handleMouseLeave() {
+			mouseX = 0;
+			mouseY = 0;
+			if (mouseGlow) mouseGlow.style.opacity = '0';
+			
+			// Reset glow to center
+			glowX = window.innerWidth / 2;
+			glowY = window.innerHeight / 2;
+		}
+		
+		document.addEventListener('mousemove', handleMouseMove);
+		document.addEventListener('mouseleave', handleMouseLeave);
+		
+		// Start animation loop
+		updatePosition();
+	}
+</script>
