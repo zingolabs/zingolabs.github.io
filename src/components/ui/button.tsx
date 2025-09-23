@@ -46,11 +46,15 @@ function Button({
 		asChild?: boolean;
 	}) {
 	const Comp = asChild ? Slot : "button";
+	console.table({
+		"variant selected": variant,
+		"matched styles": cn(buttonVariants({ variant, size, className })),
+	});
 
 	return (
 		<Comp
 			data-slot="button"
-			className={cn(buttonVariants({ variant, size, className }))}
+			className={cn(buttonVariants({ variant, size }), className)}
 			{...props}
 		/>
 	);
