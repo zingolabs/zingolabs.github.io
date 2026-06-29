@@ -1,0 +1,60 @@
+name: PR Preview
+
+on:
+  pull_request:
+    branches: [master]
+    # `closed` lets the action tear the preview down when the PR is merged/closed.
+    types: [opened, reopened, synchronize, closed]
+
+# Push the preview to gh-pages and comment the link on the PR.
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: preview-${{ github.event.number }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    # Fork PRs can't push to gh-pages or read secrets — skip them.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        if: github.event.action != 'closed'
+        uses: pnpm/action-setup@v4
+
+      - name: Set up Node
+        if: github.event.action != 'closed'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        if: github.event.action != 'closed'
+        run: pnpm install --frozen-lockfile
+
+      - name: Build (under the preview subpath)
+        if: github.event.action != 'closed'
+        run: pnpm build
+        env:
+          # Astro `base` so assets/links resolve under the preview subfolder.
+          PR_PREVIEW_PATH: /pr-preview/pr-${{ github.event.number }}/
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Deploy preview
+        uses: rossjrw/pr-preview-action@v1
+        with:
+          source-dir: dist
+          preview-branch: gh-pages
+          umbrella-dir: pr-preview
+          # auto = deploy on open/sync, remove on close.
+          action: auto
+          # This repo IS the org root Pages site, so the base URL has no
+          # /<repo>/ segment — pin it so the commented link is correct.
+          pages-base-url: zingolabs.github.io

@@ -6,6 +6,7 @@ import Footer from "@/components/Footer.astro";
 import FormattedDate from "@/components/FormattedDate.astro";
 import Header from "@/components/Header.astro";
 import { SITE_DESCRIPTION, SITE_TITLE } from "@/consts";
+import { withBase } from "@/lib/withBase";
 
 const posts = (await getCollection("blog")).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
@@ -96,7 +97,7 @@ const posts = (await getCollection("blog")).sort(
 					{
 						posts.map((post) => (
 							<li>
-								<a href={`/zingo/blog/${post.id}/`}>
+								<a href={withBase(`/zingo/blog/${post.id}/`)}>
 									{post.data.heroImage && (
 										<Image
 											width={720}

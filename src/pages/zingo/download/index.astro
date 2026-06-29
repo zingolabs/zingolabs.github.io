@@ -8,6 +8,7 @@ import Background from "@/components/ui/Background/background.astro";
 import PlatformCard from "@/components/Download/PlatformCard.astro";
 import { platforms } from "@/data/downloads";
 import { getApkLinks, RELEASES_URL } from "@/data/releases";
+import { withBase } from "@/lib/withBase";
 import { ArrowRightIcon } from "lucide-react";
 
 const apk = await getApkLinks();
@@ -55,7 +56,7 @@ const apk = await getApkLinks();
 			</div>
 
 			<a
-				href="/zingo/download/beta"
+				href={withBase("/zingo/download/beta")}
 				class="animate-rise [animation-delay:240ms] inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
 			>
 				Looking for the newest features? Try the Zingo beta

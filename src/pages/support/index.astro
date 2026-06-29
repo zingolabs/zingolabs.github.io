@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SITE_DESCRIPTION, SITE_TITLE } from "@/consts";
 import "@/styles/global.css";
 import { MailIcon } from "lucide-react";
+import { withBase } from "@/lib/withBase";
 ---
 
 <!doctype html>
@@ -64,7 +65,7 @@ import { MailIcon } from "lucide-react";
 				</Card>
 
 				<div class="pt-0">
-					<Link href="/" className="px-8"> Back to Home </Link>
+					<Link href={withBase("/")} className="px-8"> Back to Home </Link>
 				</div>
 			</div>
 		</main>

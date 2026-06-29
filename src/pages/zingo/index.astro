@@ -7,6 +7,7 @@ import "@/styles/global.css";
 import Background from "@/components/ui/Background/background.astro";
 import Features from "@/components/Landing/Features.astro";
 import { Link } from "@/components/ui/link";
+import { withBase } from "@/lib/withBase";
 ---
 
 <!doctype html>
@@ -34,12 +35,14 @@ import { Link } from "@/components/ui/link";
 				class="animate-scale-in [animation-delay:160ms] flex flex-col md:flex-row items-center justify-center gap-2"
 			>
 				<Link
-					href="/zingo/download"
+					href={withBase("/zingo/download")}
 					className="md:mr-4 hover:brightness-110 hover:saturate-110 w-full md:w-auto"
 					>Download</Link
 				>
 
-				<Link variant={"secondary"} href="/zingo/blog/inside-zingo-development"
+				<Link
+					variant={"secondary"}
+					href={withBase("/zingo/blog/inside-zingo-development")}
 					>Latest news</Link
 				>
 			</div>
