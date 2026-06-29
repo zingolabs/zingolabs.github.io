@@ -2,103 +2,192 @@
 import BaseHead from "@/components/BaseHead.astro";
 import Footer from "@/components/Footer.astro";
 import Header from "@/components/Header.astro";
-import { SITE_DESCRIPTION, SITE_TITLE } from "@/consts";
+import Background from "@/components/ui/Background/background.astro";
+import { SITE_TITLE } from "@/consts";
 import "@/styles/global.css";
+
+const lastUpdated = "June 29, 2026";
+
+type Para = { lead?: string; text: string };
+type Section = { heading: string; paras: Para[] };
+
+const sections: Section[] = [
+	{
+		heading: "What this app is",
+		paras: [
+			{
+				lead: "Zingo!",
+				text: " is a self-custody wallet. You control your private keys. We cannot access your funds or shielded memos.",
+			},
+		],
+	},
+	{
+		heading: "Data we collect",
+		paras: [
+			{
+				lead: "No account data:",
+				text: " we don’t require a name, email, or phone number to create a wallet.",
+			},
+			{
+				lead: "On-device keys:",
+				text: " private keys, recovery phrases, and transaction notes remain on your device and are never sent to us.",
+			},
+			{
+				lead: "Diagnostics (optional):",
+				text: " if enabled, the app may send anonymized crash or performance data (e.g. app version, device model).",
+			},
+			{
+				lead: "Support emails (user-initiated):",
+				text: " if you write to support, we receive only the information you include, solely to respond.",
+			},
+		],
+	},
+	{
+		heading: "Network & third parties",
+		paras: [
+			{
+				lead: "Blockchain & servers:",
+				text: " to operate, the app connects to Zcash nodes and lightwallet servers (e.g. lightwalletd, zainod). These services see typical network metadata such as IP and timestamps, and are governed by their own policies.",
+			},
+			{
+				lead: "Exchanges & services you choose to use:",
+				text: " if you interact with third-party services, their terms and privacy policies apply.",
+			},
+		],
+	},
+	{
+		heading: "Data sharing",
+		paras: [
+			{
+				text: "We don’t sell or rent personal data. We share only to comply with the law, protect our rights and users, or at your explicit direction.",
+			},
+		],
+	},
+	{
+		heading: "Retention",
+		paras: [
+			{
+				text: "Diagnostics, if any, are retained only as long as needed for troubleshooting and service improvement. Support emails are kept only to resolve your case, unless the law requires longer retention.",
+			},
+		],
+	},
+	{
+		heading: "Your choices",
+		paras: [
+			{
+				text: "Use the app without analytics. Delete the app to remove on-device data. Keep your recovery phrase to restore elsewhere. Email us to delete support communications.",
+			},
+		],
+	},
+	{
+		heading: "Security",
+		paras: [
+			{
+				text: "We use industry-standard encryption and OS-level key storage. No method is 100% secure, so protect your device and recovery phrase.",
+			},
+		],
+	},
+	{
+		heading: "Children",
+		paras: [
+			{
+				text: "The app isn’t directed to children. Minimum-age rules in your country may apply.",
+			},
+		],
+	},
+	{
+		heading: "Changes",
+		paras: [
+			{
+				text: "We’ll update this policy as needed and post the new effective date here.",
+			},
+		],
+	},
+];
+
+// Three-tier cascade: title (0–80ms) → headings → paragraphs.
+const HEAD_BASE = 200;
+const HEAD_STEP = 45;
+const PARA_BASE = 360;
+const PARA_STEP = 30;
+
+let paraIndex = 0;
+const timeline = sections.map((s, i) => ({
+	heading: s.heading,
+	headDelay: HEAD_BASE + i * HEAD_STEP,
+	paras: s.paras.map((p) => ({ ...p, delay: PARA_BASE + paraIndex++ * PARA_STEP })),
+}));
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<BaseHead
+			title={`Privacy Policy · ${SITE_TITLE}`}
+			description="How the Zingo wallet handles your data, including on-device keys and optional diagnostics."
+		/>
 	</head>
-	<body class="min-h-screen">
+	<body class="flex min-h-dvh flex-col">
+		<Background />
 		<Header />
-		<main class="min-h-screen">
-			<h1>Privacy policy</h1>
-			<h3>What this app is</h3>
-			<p>
-				<strong>Zingo!</strong> is a self-custody wallet. You control your private
-				keys; we cannot access your funds or shielded memos.
-			</p>
+		<main
+			class="mx-auto w-full max-w-3xl flex-grow px-6 pt-20 pb-24 md:pt-28"
+		>
+			<header class="mb-12 md:mb-16">
+				<h1 class="animate-rise font-black text-4xl md:text-5xl">
+					Privacy Policy
+				</h1>
+				<p
+					class="animate-rise mt-3 text-sm font-medium text-gray-500"
+					style="animation-delay:80ms"
+				>
+					Last updated {lastUpdated}
+				</p>
+			</header>
 
-			<h3>Data we collect</h3>
-
-			<p>
-				No account data: We don’t require name, email, or phone to create a
-				wallet.
-			</p>
-
-			<p>
-				<strong>On-device keys:</strong> Private keys, recovery phrases, and transaction
-				notes stay on your device and are never sent to us.
-			</p>
-			<p>
-				<strong>Diagnostics (optional):</strong> If enabled, the app may send anonymized
-				crash or performance data (e.g., app version, device model).
-			</p>
-
-			<p>
-				<strong>Support emails (user-initiated):</strong> If you contact support,
-				we receive the information you include solely to respond.
-			</p>
-			<h3>Network & third parties</h3>
-
-			<p>
-				<strong>Blockchain & servers:</strong> To operate, the app connects to Zcash
-				nodes/lightwallet servers (e.g., lightwalletd, zainod). These services see
-				typical network metadata (IP, timestamps). They are governed by their own
-				policies.
-			</p>
-
-			<p>
-				<strong>Exchanges / services you choose to use:</strong> If you interact
-				with third-party services, their terms and privacy policies apply.
-			</p>
-
-			<h3>Data sharing</h3>
-			We don’t sell or rent personal data. We share only to comply with law, protect
-			our rights/users, or with your explicit direction.
-
-			<h3>Retention</h3>
-			Diagnostics (if any) are retained only as long as needed for troubleshooting
-			and service improvement. Support emails are kept only to resolve your case
-			unless law requires longer retention.
-
-			<h3>Your choices</h3>
-
-			Use the app without analytics. Delete the app to remove on-device data;
-			keep your recovery phrase to restore elsewhere. Contact us to delete
-			support communications.
-
-			<h3>Security</h3>
-			We use industry-standard encryption and OS-level key storage. No method is
-			100% secure; protect your device and recovery phrase.
-
-			<h3>Children</h3>
-			The app isn’t directed to children; minimum-age rules in your country may apply.
-
-			<h3>Changes</h3>
-
-			We’ll update this policy as needed and post the new effective date here.
+			<div class="policy space-y-12">
+				{
+					timeline.map((s) => (
+						<section>
+							<h2
+								class="animate-rise"
+								style={`animation-delay:${s.headDelay}ms`}
+							>
+								{s.heading}
+							</h2>
+							{s.paras.map((p) => (
+								<p class="animate-rise" style={`animation-delay:${p.delay}ms`}>
+									{p.lead && <strong>{p.lead}</strong>}
+									{p.text}
+								</p>
+							))}
+						</section>
+					))
+				}
+			</div>
 		</main>
 		<Footer />
 	</body>
 </html>
 
 <style>
-	h1 {
-		margin-bottom: 1rem;
-		font-weight: bolder;
+	.policy h2 {
+		margin-bottom: 0.75rem;
+		font-size: 1.375rem;
+		font-weight: 700;
+		line-height: 1.2;
 	}
-	h2,
-	h3 {
-		margin-bottom: 0.5rem;
-		font-weight: bolder;
+	.policy p {
+		margin-bottom: 0.75rem;
+		color: var(--color-gray-600);
+		font-size: 1.0625rem;
+		line-height: 1.7;
 	}
-	p {
-		margin-bottom: 0.5rem;
+	.policy p:last-child {
+		margin-bottom: 0;
 	}
-	main {
-		margin-bottom: 2rem;
+	.policy strong {
+		color: var(--color-foreground);
+		font-weight: 600;
 	}
 </style>

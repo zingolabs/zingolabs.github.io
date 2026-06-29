@@ -11,14 +11,15 @@ const APP_STORE_URL = "https://apps.apple.com/us/app/zingo/id1668209531";
 const PLAY_STORE_URL =
 	"https://play.google.com/store/apps/details?id=org.ZingoLabs.Zingo&hl=en&referrer=utm_source%3Dzingolabs.org%26utm_medium%3Dwebsite%26utm_campaign%3Dzingo%26utm_content%3Dzingo%2Fdownload_button";
 
-const TESTFLIGHT_URL = "#"; // iOS beta — public TestFlight invite link
-const ANDROID_BETA_URL = "#"; // Android beta — Play Store beta opt-in link
+const TESTFLIGHT_URL = "https://testflight.apple.com/join/NReufRYK"; // iOS beta — public TestFlight invite link
+const ANDROID_BETA_URL =
+	"https://play.google.com/store/apps/details?id=org.ZingoLabs.Zingo.Beta&hl=en&referrer=utm_source%3Dzingolabs.org%26utm_medium%3Dwebsite%26utm_campaign%3Dzingo_beta%26utm_content%3Dzingo%2Fdownload%2Fbeta_button";
 
 // Android .apk links are resolved at build time from GitHub releases — see
 // src/data/releases.ts and the download pages.
 
 /** Source repository. Per-platform repos can be set on each Platform if desired. */
-export const SOURCE_CODE_URL = "https://github.com/zingolabs/zingo-mobile"; // TODO: confirm repo
+export const SOURCE_CODE_URL = "https://github.com/zingolabs/zingo-mobile";
 
 export interface StoreTarget {
 	/** Distribution URL (store listing, TestFlight, beta opt-in). */

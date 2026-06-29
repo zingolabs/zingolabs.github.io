@@ -22,12 +22,13 @@ const apk = await getApkLinks();
 			description="Download the latest stable release of Zingo for iOS and Android."
 		/>
 	</head>
-	<body class="min-h-dvh flex flex-col">
+	<body class="flex flex-col">
 		<Background />
-		<Header />
-		<main
-			class="flex flex-col items-center gap-8 lg:gap-10 pt-28 pb-12 lg:pb-16 flex-grow"
-		>
+		<div class="flex min-h-dvh flex-col">
+			<Header />
+			<main
+				class="flex flex-grow flex-col items-center justify-center gap-8 lg:gap-10 px-4 py-12"
+			>
 			<div class="flex flex-col items-center gap-3 text-center">
 				<h1
 					class="animate-rise font-black text-4xl md:text-5xl lg:text-6xl"
@@ -62,7 +63,8 @@ const apk = await getApkLinks();
 				Looking for the newest features? Try the Zingo beta
 				<ArrowRightIcon className="size-4" />
 			</a>
-		</main>
+			</main>
+		</div>
 		<Footer />
 	</body>
 </html>

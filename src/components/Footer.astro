@@ -3,6 +3,27 @@ import { withBase } from "@/lib/withBase";
 ---
 
 <footer class="py-8 relative z-10" style={{ backgroundColor: "#1B1B1B" }}>
+	{/* Curved divider — the page dips down into the dark footer. */}
+	<div
+		class="pointer-events-none absolute inset-x-0 top-0 -translate-y-full overflow-hidden leading-[0]"
+		aria-hidden="true"
+	>
+		<svg
+			class="block h-12 w-full md:h-16"
+			viewBox="0 0 1200 90"
+			preserveAspectRatio="none"
+		>
+			<defs>
+				<linearGradient id="footer-divider" x1="0" y1="0" x2="0" y2="1">
+					<stop offset="0" stop-color="#272727"></stop>
+					<stop offset="1" stop-color="#1B1B1B"></stop>
+				</linearGradient>
+			</defs>
+			<path
+				d="M0,90 L0,14 Q600,84 1200,14 L1200,90 Z"
+				fill="url(#footer-divider)"></path>
+		</svg>
+	</div>
 	<div class="container mx-auto px-4">
 		<div
 			class="flex flex-col lg:flex-row items-start lg:items-center justify-between space-y-6 md:space-y-0"
