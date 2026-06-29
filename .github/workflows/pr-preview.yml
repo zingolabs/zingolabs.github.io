@@ -55,6 +55,6 @@ jobs:
           umbrella-dir: pr-preview
           # auto = deploy on open/sync, remove on close.
           action: auto
-          # This repo IS the org root Pages site, so the base URL has no
-          # /<repo>/ segment — pin it so the commented link is correct.
-          pages-base-url: zingolabs.github.io
+          # Production uses the custom domain zingolabs.org (no /<repo>/
+          # segment), so pin it for a clean preview link with no redirect hop.
+          pages-base-url: zingolabs.org
