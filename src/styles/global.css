@@ -12,6 +12,30 @@
 }
 
 @font-face {
+	font-family: "Sentient";
+	src: url("/fonts/Sentient-Regular.woff2") format("woff2");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Sentient";
+	src: url("/fonts/Sentient-Medium.woff2") format("woff2");
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Sentient";
+	src: url("/fonts/Sentient-Bold.woff2") format("woff2");
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
 	font-family: "Satoshi";
 	src: url("/fonts/Satoshi-Light.ttf") format("truetype");
 	font-weight: 300;
@@ -183,6 +207,7 @@ hr {
 @theme inline {
 	--font-serif: "Rubik Glitch";
 	--font-sans: "Satoshi";
+	--font-heading: "Sentient";
 	--radius-sm: calc(var(--radius) - 4px);
 	--radius-md: calc(var(--radius) - 2px);
 	--radius-lg: var(--radius);
@@ -232,6 +257,15 @@ hr {
 
 	main {
 		@apply mt-2;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		font-family: var(--font-heading);
 	}
 
 	h1 {
@@ -292,5 +326,15 @@ hr {
 	}
 	.animate-scale-in {
 		animation: scale-in 0.5s ease-out both;
+	}
+
+	/* Reduced motion: keep the fade, drop the movement/scale. */
+	@media (prefers-reduced-motion: reduce) {
+		.animate-fade-in,
+		.animate-rise,
+		.animate-scale-in {
+			animation-name: fade-in;
+			animation-duration: 0.3s;
+		}
 	}
 }

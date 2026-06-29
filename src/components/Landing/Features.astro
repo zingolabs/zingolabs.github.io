@@ -1,5 +1,5 @@
 ---
-import { BlocksIcon, HatGlassesIcon, ShieldIcon, ZapIcon } from "lucide-react";
+import { BlocksIcon, HatGlassesIcon, ZapIcon } from "lucide-react";
 import { Card } from "../ui/card";
 ---
 
@@ -7,22 +7,22 @@ import { Card } from "../ui/card";
 	<div class="container mx-auto px-4">
 		<div class="max-w-6xl mx-auto">
 			<h2
-				class="text-3xl md:text-5xl font-medium text-center mb-4 md:mb-8 animate-[scale-in_.6s_ease-out_.12s_both] delay-[1500ms]"
+				class="text-3xl md:text-5xl font-medium text-center mb-4 md:mb-8 animate-scale-in [animation-delay:240ms]"
 			>
 				What's coming
 			</h2>
 
 			<div class="flex justify-center items-center text-center">
 				<div
-					class="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-8 max-w-6xl animate-[scale-in_.6s_ease-out_.12s_both] delay-[2000ms]"
+					class="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-8 max-w-6xl animate-scale-in [animation-delay:320ms]"
 				>
 					{/* Easy Privacy - Hero feature */}
 					<Card
-						className="px-10 bg-white/50 border-primary/30 hover:-translate-y-2 transition-all duration-500 group relative overflow-hidden"
+						className="px-10 bg-white/50 border-primary/30 hover:-translate-y-2 transition-transform duration-200 ease-out group relative overflow-hidden"
 					>
 						<div class="relative z-10 flex flex-col items-center text-center">
 							<div
-								class="w-16 h-16 bg-primary/20 rounded-2xl flex items-center justify-center mb-6 transition-transform duration-150 group-hover:scale-110 transform"
+								class="w-16 h-16 bg-primary/20 rounded-2xl flex items-center justify-center mb-6 transition-transform duration-200 ease-out group-hover:scale-110 transform"
 							>
 								<HatGlassesIcon className="w-8 h-8 text-muted-primary" />
 							</div>
@@ -38,11 +38,11 @@ import { Card } from "../ui/card";
 
 					{/* Lightning-Fast Sync - Performance feature */}
 					<Card
-						className="px-10 bg-white/50 border-primary/30 hover:-translate-y-2 transition-all duration-500 group relative overflow-hidden"
+						className="px-10 bg-white/50 border-primary/30 hover:-translate-y-2 transition-transform duration-200 ease-out group relative overflow-hidden"
 					>
 						<div class="relative z-10 flex flex-col items-center text-center">
 							<div
-								class="w-16 h-16 bg-yellow-300/20 rounded-2xl flex items-center justify-center mb-6 transition-transform duration-150 group-hover:scale-110 transform"
+								class="w-16 h-16 bg-yellow-300/20 rounded-2xl flex items-center justify-center mb-6 transition-transform duration-200 ease-out group-hover:scale-110 transform"
 							>
 								<ZapIcon className="w-8 h-8 text-yellow-500" />
 							</div>
@@ -60,11 +60,11 @@ import { Card } from "../ui/card";
 
 					{/* Future-Ready Architecture - Innovation feature */}
 					<Card
-						className="px-10 bg-white/50 border-primary/30 hover:-translate-y-2 transition-all duration-500 group relative overflow-hidden"
+						className="px-10 bg-white/50 border-primary/30 hover:-translate-y-2 transition-transform duration-200 ease-out group relative overflow-hidden"
 					>
 						<div class="relative z-10 flex flex-col items-center text-center">
 							<div
-								class="w-16 h-16 bg-sky-600/20 rounded-2xl flex items-center justify-center mb-6 transition-transform duration-150 group-hover:scale-110 transform"
+								class="w-16 h-16 bg-sky-600/20 rounded-2xl flex items-center justify-center mb-6 transition-transform duration-200 ease-out group-hover:scale-110 transform"
 							>
 								<BlocksIcon className="w-8 h-8 text-sky-600" />
 							</div>

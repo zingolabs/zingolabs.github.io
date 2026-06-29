@@ -1,0 +1,67 @@
+---
+import BaseHead from "@/components/BaseHead.astro";
+import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
+import { SITE_TITLE } from "@/consts";
+import "@/styles/global.css";
+import Background from "@/components/ui/Background/background.astro";
+import PlatformCard from "@/components/Download/PlatformCard.astro";
+import { platforms } from "@/data/downloads";
+import { getApkLinks, RELEASES_URL } from "@/data/releases";
+import { ArrowRightIcon } from "lucide-react";
+
+const apk = await getApkLinks();
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={`Download · ${SITE_TITLE}`}
+			description="Download the latest stable release of Zingo for iOS and Android."
+		/>
+	</head>
+	<body class="min-h-dvh flex flex-col">
+		<Background />
+		<Header />
+		<main
+			class="flex flex-col items-center gap-8 lg:gap-10 pt-28 pb-12 lg:pb-16 flex-grow"
+		>
+			<div class="flex flex-col items-center gap-3 text-center">
+				<h1
+					class="animate-rise font-black text-4xl md:text-5xl lg:text-6xl"
+				>
+					Download Zingo
+				</h1>
+				<h5
+					class="animate-rise [animation-delay:80ms] font-medium text-gray-500 text-lg leading-snug max-w-[46ch] [text-wrap:balance]"
+				>
+					The latest stable release for iOS and Android.
+				</h5>
+			</div>
+
+			<div
+				class="animate-scale-in [animation-delay:160ms] grid w-full grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6"
+			>
+				{
+					platforms.map((p) => (
+						<PlatformCard
+							platform={p}
+							track="stable"
+							apkUrl={p.id === "android" ? (apk.stable ?? RELEASES_URL) : undefined}
+						/>
+					))
+				}
+			</div>
+
+			<a
+				href="/zingo/download/beta"
+				class="animate-rise [animation-delay:240ms] inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+			>
+				Looking for the newest features? Try the Zingo beta
+				<ArrowRightIcon className="size-4" />
+			</a>
+		</main>
+		<Footer />
+	</body>
+</html>
