@@ -1,0 +1,108 @@
+---
+import { Image } from "astro:assets";
+import QRCode from "qrcode";
+import { DownloadIcon, CodeIcon } from "lucide-react";
+import { Link } from "@/components/ui/link";
+import { isLive, SOURCE_CODE_URL, type Platform } from "@/data/downloads";
+
+interface Props {
+	platform: Platform;
+	track: "stable" | "beta";
+	/** Resolved Android .apk download link (latest release for this track). */
+	apkUrl?: string;
+}
+
+const { platform, track, apkUrl } = Astro.props;
+const { store, apkLabel } = platform[track];
+
+const qrOptions = {
+	margin: 1,
+	type: "svg" as const,
+	color: { dark: "#000000", light: "#ffffff" },
+};
+const qr = isLive(store.url)
+	? await QRCode.toString(store.url, qrOptions)
+	: null;
+---
+
+<div
+	class="flex flex-col items-center gap-5 rounded-2xl border border-primary/30 bg-white/50 p-6 md:p-8 backdrop-blur-sm"
+>
+	<h2 class="text-2xl font-black">{platform.name}</h2>
+
+	{/* Primary distribution target — tap on mobile, scan on desktop */}
+	<div class="flex flex-col items-center gap-3">
+		<div class="md:hidden">
+			{
+				!isLive(store.url) ? (
+					<span class="inline-flex h-11 items-center rounded-md border border-foreground/15 px-5 text-sm font-medium text-muted-foreground">
+						Coming soon
+					</span>
+				) : store.badge ? (
+					<a target="_blank" rel="noopener noreferrer" href={store.url}>
+						<Image
+							src={store.badge}
+							height={store.badgeHeight}
+							alt={store.badgeAlt ?? store.label}
+						/>
+					</a>
+				) : (
+					<Link
+						href={store.url}
+						variant={store.variant ?? "default"}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						{store.label}
+					</Link>
+				)
+			}
+		</div>
+
+		<div
+			class="hidden md:flex flex-col items-center gap-3"
+			aria-label={store.scanLabel}
+		>
+			{
+				qr ? (
+					<>
+						<div class="rounded-xl bg-white p-3 shadow-sm [&>svg]:size-44">
+							<Fragment set:html={qr} />
+						</div>
+						<span class="font-medium text-gray-500 text-sm">
+							{store.scanLabel}
+						</span>
+					</>
+				) : (
+					<div class="flex size-[200px] flex-col items-center justify-center rounded-xl border border-dashed border-foreground/20 text-sm font-medium text-muted-foreground">
+						Coming soon
+					</div>
+				)
+			}
+		</div>
+	</div>
+
+	{/* Secondary links — APK (Android) + source */}
+	<div class="flex flex-col items-center gap-2 pt-1">
+		{
+			apkLabel && apkUrl && (
+				<a
+					href={apkUrl}
+					class="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+				>
+					<DownloadIcon className="size-4" />
+					{apkLabel}
+				</a>
+			)
+		}
+		<a
+			href={SOURCE_CODE_URL}
+			target="_blank"
+			rel="noopener noreferrer"
+			class="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+		>
+			<CodeIcon className="size-4" />
+			Source code
+		</a>
+	</div>
+</div>

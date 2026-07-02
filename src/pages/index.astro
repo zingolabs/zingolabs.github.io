@@ -1,26 +1,21 @@
 ---
-import BaseHead from "../components/BaseHead.astro";
-import Footer from "../components/Footer.astro";
-import Header from "../components/Header.astro";
-import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
-import "../styles/global.css";
+import { withBase } from "@/lib/withBase";
+
+// Base-aware redirect to the Zingo home. A config `redirects` entry does not
+// respect `base`, so a PR preview's root would bounce to production — this does
+// not. In production it behaves exactly like the old "/" → "/zingo" redirect.
+const target = withBase("/zingo");
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<meta charset="utf-8" />
+		<meta http-equiv="refresh" content={`0; url=${target}`} />
+		<link rel="canonical" href={target} />
+		<title>Zingolabs</title>
 	</head>
-	<body class="min-h-screen">
-		<Header />
-		<main class="min-h-screen">
-			<h1>
-				<strong>Safe</strong> & <strong>Sound Cash</strong>, straight into your <strong
-					>wallet</strong
-				>
-			</h1>
-			<p>Hello Zingoista</p>
-		</main>
-		<Footer />
+	<body>
+		<a href={target}>Continue to Zingo</a>
 	</body>
 </html>

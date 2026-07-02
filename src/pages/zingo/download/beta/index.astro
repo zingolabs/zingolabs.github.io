@@ -1,0 +1,71 @@
+---
+import BaseHead from "@/components/BaseHead.astro";
+import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
+import { SITE_TITLE } from "@/consts";
+import "@/styles/global.css";
+import Background from "@/components/ui/Background/background.astro";
+import PlatformCard from "@/components/Download/PlatformCard.astro";
+import { platforms } from "@/data/downloads";
+import { getApkLinks, RELEASES_URL } from "@/data/releases";
+import { withBase } from "@/lib/withBase";
+import { ArrowLeftIcon, TriangleAlertIcon } from "lucide-react";
+
+const apk = await getApkLinks();
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={`Beta · ${SITE_TITLE}`}
+			description="Pre-release Zingo builds with the newest features, for iOS and Android testers."
+		/>
+	</head>
+	<body class="flex flex-col">
+		<Background />
+		<div class="flex min-h-dvh flex-col">
+			<Header />
+			<main
+				class="flex flex-grow flex-col items-center justify-center gap-8 lg:gap-10 px-4 py-12"
+			>
+				<div class="flex flex-col items-center gap-3 text-center">
+					<h1 class="animate-rise font-black text-4xl md:text-5xl lg:text-6xl">
+						Zingo Beta
+					</h1>
+					<h5
+						class="animate-rise [animation-delay:80ms] font-medium text-gray-500 text-lg leading-snug max-w-[48ch] [text-wrap:balance]"
+					>
+						Pre-release builds with the newest features — and the occasional
+						rough edge. For testers and the curious.
+					</h5>
+				</div>
+
+				<div
+					class="animate-scale-in [animation-delay:240ms] grid w-full grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6"
+				>
+					{
+						platforms.map((p) => (
+							<PlatformCard
+								platform={p}
+								track="beta"
+								apkUrl={
+									p.id === "android" ? (apk.beta ?? RELEASES_URL) : undefined
+								}
+							/>
+						))
+					}
+				</div>
+
+				<a
+					href={withBase("/zingo/download")}
+					class="animate-rise [animation-delay:320ms] inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+				>
+					<ArrowLeftIcon className="size-4" />
+					Prefer a stable release? Download Zingo
+				</a>
+			</main>
+		</div>
+		<Footer />
+	</body>
+</html>

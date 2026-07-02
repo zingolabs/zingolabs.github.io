@@ -10,7 +10,6 @@ export interface LinkProps extends LinkButtonProps {
 }
 
 const Link: React.FC<LinkProps> = ({ href, children, ...props }) => {
-	console.table({ "props received in link": props });
 	return (
 		<Button {...props} asChild>
 			<a href={href}>{children}</a>

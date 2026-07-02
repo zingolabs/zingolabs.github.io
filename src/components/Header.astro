@@ -2,6 +2,7 @@
 import { SITE_TITLE } from "../consts";
 import { SunMediumIcon } from "lucide-react";
 import Icon from "./ui/Icon.astro";
+import { withBase } from "@/lib/withBase";
 ---
 
 <header class="z-50 mx-2 md:mx-20">
@@ -13,15 +14,14 @@ import Icon from "./ui/Icon.astro";
 				variant="solid"
 				class="align-middle"
 			/>
-			<a href="/zingo" class="font-serif align-middle leading-none">ZINGO</a>
+			<a href={withBase("/zingo")} class="font-serif align-middle leading-none"
+				>ZINGO</a
+			>
 		</h2>
 		<div class="flex items-center gap-3 md:gap-5 font-medium leading-none">
 			<a
 				class="inline-flex items-center leading-none"
-				href="/zingo/blog/inside-zingo-development">blog</a
-			>
-			<a class="inline-flex items-center leading-none" href="/zingo/legacy"
-				>legacy zingo</a
+				href={withBase("/zingo/blog/inside-zingo-development")}>blog</a
 			>
 			<a
 				href="https://github.com/zingolabs"
