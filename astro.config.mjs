@@ -20,10 +20,9 @@ export default defineConfig({
 
 	vite: {
 		plugins: [tailwindcss()],
-	},
-
-	redirects: {
-		// "/" is handled by src/pages/index.astro so the redirect respects `base`.
-		"/zingo/blog": "/zingo/blog/inside-zingo-development",
+		define: {
+			// Prototype pages (src/pages/prototype) build in PR previews too, never in production.
+			"import.meta.env.PR_PREVIEW": JSON.stringify(Boolean(process.env.PR_PREVIEW_PATH)),
+		},
 	},
 });

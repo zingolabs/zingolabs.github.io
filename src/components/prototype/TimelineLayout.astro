@@ -1,0 +1,65 @@
+---
+import { Image } from "astro:assets";
+import type { MockPost } from "@/data/mockPosts";
+import { postTransitionName } from "@/lib/utils";
+
+interface Props {
+	posts: MockPost[];
+}
+
+const years = Map.groupBy(Astro.props.posts, (post) => post.pubDate.getFullYear());
+const day = (date: Date) =>
+	date.toLocaleDateString("en-us", { month: "short", day: "numeric" });
+const vt = (slug: string, part: "title" | "image") =>
+	`view-transition-name: ${postTransitionName(slug, part)}; view-transition-class: post`;
+---
+
+<div class="flex flex-col gap-14">
+	{
+		[...years].map(([year, posts]) => (
+			<section class="grid gap-3 md:grid-cols-[6rem_1fr] md:gap-8">
+				<h2 class="proto-display self-start text-3xl font-bold md:sticky md:top-8">
+					{year}
+				</h2>
+				<ol class="divide-y border-t">
+					{posts.map((post) => (
+						<li>
+							<a
+								href={`#${post.slug}`}
+								class="post -mx-3 grid grid-cols-[1fr_6rem] items-start gap-4 rounded-xl! px-3 py-5 hover:bg-card md:grid-cols-[4.5rem_1fr_10rem] md:gap-6"
+							>
+								<time
+									class="proto-meta hidden pt-1 md:block"
+									datetime={post.pubDate.toISOString()}
+								>
+									{day(post.pubDate)}
+								</time>
+								<div>
+									<p class="proto-eyebrow">
+										{post.category}
+										<span class="md:hidden"> · {day(post.pubDate)}</span>
+									</p>
+									<h3 class="proto-title mt-1.5 text-xl md:text-2xl" style={vt(post.slug, "title")}>
+										{post.title}
+									</h3>
+									<p class="mt-1.5 line-clamp-2 text-base leading-normal text-muted-foreground">
+										{post.description}
+									</p>
+								</div>
+								<div class="media rounded-lg!">
+									<Image
+										src={post.heroImage}
+										width={320}
+										height={160}
+										alt=""
+										style={vt(post.slug, "image")}
+									/>
+								</div>
+							</a>
+						</li>
+					))}
+				</ol>
+			</section>
+		))
+	}
+</div>

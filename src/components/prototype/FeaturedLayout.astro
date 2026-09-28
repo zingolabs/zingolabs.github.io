@@ -1,0 +1,74 @@
+---
+import { Image } from "astro:assets";
+import FormattedDate from "@/components/FormattedDate.astro";
+import type { MockPost } from "@/data/mockPosts";
+import { postTransitionName } from "@/lib/utils";
+
+interface Props {
+	posts: MockPost[];
+}
+
+const [lead, ...rest] = Astro.props.posts;
+const vt = (slug: string, part: "title" | "image") =>
+	`view-transition-name: ${postTransitionName(slug, part)}; view-transition-class: post`;
+---
+
+{
+	lead && (
+		<a
+			href={`#${lead.slug}`}
+			class="post animate-rise grid overflow-hidden border bg-card md:grid-cols-[3fr_2fr]"
+		>
+			<div class="media rounded-none!">
+				<Image
+					src={lead.heroImage}
+					width={1020}
+					height={510}
+					alt=""
+					class="md:h-full"
+					style={vt(lead.slug, "image")}
+				/>
+			</div>
+			<div class="flex flex-col justify-center gap-3 p-6 md:p-10">
+				<p class="proto-eyebrow">{lead.category}</p>
+				<h2 class="proto-title text-3xl md:text-4xl" style={vt(lead.slug, "title")}>
+					{lead.title}
+				</h2>
+				<p class="text-base leading-normal text-muted-foreground">{lead.description}</p>
+				<p class="proto-meta mt-2">
+					<FormattedDate date={lead.pubDate} /> · {lead.readingMinutes} min read
+				</p>
+			</div>
+		</a>
+	)
+}
+
+<ul class="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+	{
+		rest.map((post, i) => (
+			<li class="animate-rise" style={`animation-delay: ${80 + Math.min(i, 5) * 60}ms`}>
+				<a href={`#${post.slug}`} class="post">
+					<div class="media">
+						<Image
+							src={post.heroImage}
+							width={640}
+							height={320}
+							alt=""
+							style={vt(post.slug, "image")}
+						/>
+					</div>
+					<p class="proto-eyebrow mt-4">{post.category}</p>
+					<h3 class="proto-title mt-2 text-xl" style={vt(post.slug, "title")}>
+						{post.title}
+					</h3>
+					<p class="mt-2 line-clamp-2 text-base leading-normal text-muted-foreground">
+						{post.description}
+					</p>
+					<p class="proto-meta mt-3">
+						<FormattedDate date={post.pubDate} /> · {post.readingMinutes} min read
+					</p>
+				</a>
+			</li>
+		))
+	}
+</ul>

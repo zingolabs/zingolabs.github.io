@@ -1,0 +1,85 @@
+---
+import { Image } from "astro:assets";
+import FormattedDate from "@/components/FormattedDate.astro";
+import type { MockPost } from "@/data/mockPosts";
+import { postTransitionName } from "@/lib/utils";
+
+interface Props {
+	posts: MockPost[];
+}
+
+const { posts } = Astro.props;
+const filters = [
+	{ label: "All", count: posts.length },
+	...[...new Set(posts.map((p) => p.category))].map((c) => ({
+		label: c,
+		count: posts.filter((p) => p.category === c).length,
+	})),
+];
+const vt = (slug: string, part: "title" | "image" | "card") =>
+	`view-transition-name: ${postTransitionName(slug, part)}; view-transition-class: post`;
+---
+
+<div data-filter>
+	<div class="-mx-4 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
+		<div class="segmented" role="group" aria-label="Filter by category">
+			<span data-thumb aria-hidden="true"></span>
+			{
+				filters.map((f, i) => (
+					<button type="button" aria-pressed={i === 0 ? "true" : "false"} data-category={f.label}>
+						{f.label}
+						<span class="ml-1 font-medium opacity-50">{f.count}</span>
+					</button>
+				))
+			}
+		</div>
+	</div>
+
+	<ul class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+		{
+			posts.map((post) => (
+				<li data-category={post.category} style={vt(post.slug, "card")}>
+					<a href={`#${post.slug}`} class="post h-full border bg-card p-3">
+						<div class="media rounded-lg!">
+							<Image
+								src={post.heroImage}
+								width={640}
+								height={320}
+								alt=""
+								style={vt(post.slug, "image")}
+							/>
+						</div>
+						<div class="px-2 pt-4 pb-2">
+							<p class="proto-eyebrow">{post.category}</p>
+							<h3 class="proto-title mt-2 text-xl" style={vt(post.slug, "title")}>
+								{post.title}
+							</h3>
+							<p class="proto-meta mt-3">
+								<FormattedDate date={post.pubDate} />
+							</p>
+						</div>
+					</a>
+				</li>
+			))
+		}
+	</ul>
+</div>
+
+<script>
+	import { segmented, withTransition } from "@/lib/segmented";
+
+	const root = document.querySelector<HTMLElement>("[data-filter]");
+	const group = root?.querySelector<HTMLElement>(".segmented");
+	const cards = [...(root?.querySelectorAll<HTMLElement>("li[data-category]") ?? [])];
+
+	if (group) {
+		segmented(group, (button, animate) => {
+			const category = button.dataset.category;
+			withTransition(() => {
+				cards.forEach((card) => {
+					card.hidden = category !== "All" && card.dataset.category !== category;
+				});
+			}, animate);
+		});
+	}
+</script>

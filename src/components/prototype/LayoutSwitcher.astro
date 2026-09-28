@@ -1,0 +1,79 @@
+---
+interface Props {
+	layouts: { id: string; label: string }[];
+}
+
+const { layouts } = Astro.props;
+---
+
+<div class="switcher animate-scale-in">
+	<span class="caption">Layout</span>
+	<div class="segmented" role="group" aria-label="Blog layout" data-layout-switcher>
+		<span data-thumb aria-hidden="true"></span>
+		{
+			layouts.map((l, i) => (
+				<button type="button" aria-pressed={i === 0 ? "true" : "false"} data-layout={l.id}>
+					{l.label}
+				</button>
+			))
+		}
+	</div>
+</div>
+
+<style>
+	/* A floating glass layer: content scrolls underneath without losing place. */
+	.switcher {
+		position: fixed;
+		bottom: 1.25rem;
+		left: 50%;
+		translate: -50% 0;
+		z-index: 100;
+		display: flex;
+		align-items: center;
+		gap: 0.625rem;
+		padding: 0.3rem 0.3rem 0.3rem 1rem;
+		border: 1px solid rgb(255 255 255 / 0.5);
+		border-radius: 999px;
+		background: rgb(255 255 255 / 0.6);
+		backdrop-filter: blur(20px) saturate(180%);
+		box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.25);
+		/* The glass sits above the page's own view transitions. */
+		view-transition-name: layout-switcher;
+	}
+	.caption {
+		font-size: 0.875rem;
+		font-weight: 600;
+		line-height: 1;
+		letter-spacing: 0.02em;
+		color: var(--muted-foreground);
+	}
+	@media (prefers-reduced-transparency: reduce) {
+		.switcher {
+			background: var(--card);
+			backdrop-filter: none;
+		}
+	}
+</style>
+
+<script>
+	import { segmented, withTransition } from "@/lib/segmented";
+
+	const group = document.querySelector<HTMLElement>("[data-layout-switcher]");
+	const panels = document.querySelectorAll<HTMLElement>("[data-layout-panel]");
+
+	if (group) {
+		const { select } = segmented(group, (button, animate) => {
+			const id = button.dataset.layout;
+			withTransition(() => {
+				panels.forEach((p) => (p.hidden = p.dataset.layoutPanel !== id));
+			}, animate);
+			const url = new URL(location.href);
+			url.searchParams.set("layout", id ?? "");
+			history.replaceState(null, "", url);
+		});
+
+		const initial = new URLSearchParams(location.search).get("layout");
+		const button = group.querySelector<HTMLButtonElement>(`button[data-layout="${initial}"]`);
+		if (button) select(button, false);
+	}
+</script>
