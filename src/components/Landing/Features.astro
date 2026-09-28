@@ -1,86 +1,107 @@
 ---
 import { BlocksIcon, HatGlassesIcon, ZapIcon } from "lucide-react";
-import { Card } from "../ui/card";
+import { buttonVariants } from "@/components/ui/button";
+import { withBase } from "@/lib/withBase";
+
+const items = [
+	{
+		icon: HatGlassesIcon,
+		tone: "privacy",
+		title: "Easy privacy",
+		text: "Being safe shouldn’t be a tradeoff. Zingo allows users to have flexibility without compromises.",
+	},
+	{
+		icon: ZapIcon,
+		tone: "sync",
+		title: "High performance",
+		text: "Uses the pepper-sync engine, allowing spending before full sync and maximizing throughput.",
+	},
+	{
+		icon: BlocksIcon,
+		tone: "future",
+		title: "Future-proof",
+		text: "A new architecture, designed for extensibility and supporting future Zcash updates, such as staking and Memo Bundles.",
+	},
+];
 ---
 
-<section class="pt-5 md:pt-10 pb-16 md:pb-28 relative z-10">
-	<div class="container mx-auto px-4">
-		<div class="max-w-6xl mx-auto">
-			<h2
-				class="text-3xl md:text-5xl font-medium text-center mb-4 md:mb-8 animate-scale-in [animation-delay:240ms]"
-			>
-				What's coming
-			</h2>
-
-			<div class="flex justify-center items-center text-center">
-				<div
-					class="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-8 max-w-6xl animate-scale-in [animation-delay:320ms]"
-				>
-					{/* Easy Privacy - Hero feature */}
-					<Card
-						className="px-10 bg-white/50 border-primary/30 hover:-translate-y-2 transition-transform duration-200 ease-out group relative overflow-hidden"
-					>
-						<div class="relative z-10 flex flex-col items-center text-center">
-							<div
-								class="w-16 h-16 bg-primary/20 rounded-2xl flex items-center justify-center mb-6 transition-transform duration-200 ease-out group-hover:scale-110 transform"
-							>
-								<HatGlassesIcon className="w-8 h-8 text-muted-primary" />
-							</div>
-							<h3 class="text-2xl font-black text-foreground mb-4">
-								Easy Privacy
-							</h3>
-							<p class="text-gray-500 leading-snug text-lg mb-4 font-medium">
-								Being safe shouldn’t be a tradeoff. Zingo allows users to have
-								flexibility without compromises.
-							</p>
-						</div>
-					</Card>
-
-					{/* Lightning-Fast Sync - Performance feature */}
-					<Card
-						className="px-10 bg-white/50 border-primary/30 hover:-translate-y-2 transition-transform duration-200 ease-out group relative overflow-hidden"
-					>
-						<div class="relative z-10 flex flex-col items-center text-center">
-							<div
-								class="w-16 h-16 bg-yellow-300/20 rounded-2xl flex items-center justify-center mb-6 transition-transform duration-200 ease-out group-hover:scale-110 transform"
-							>
-								<ZapIcon className="w-8 h-8 text-yellow-500" />
-							</div>
-							<h3 class="text-2xl font-black text-foreground mb-4">
-								High-performance
-							</h3>
-							<p
-								class="text-muted-foreground leading-snug text-lg mb-4 font-medium"
-							>
-								Uses the pepper-sync engine, allowing spending before full sync
-								and maximizing throughput.
-							</p>
-						</div>
-					</Card>
-
-					{/* Future-Ready Architecture - Innovation feature */}
-					<Card
-						className="px-10 bg-white/50 border-primary/30 hover:-translate-y-2 transition-transform duration-200 ease-out group relative overflow-hidden"
-					>
-						<div class="relative z-10 flex flex-col items-center text-center">
-							<div
-								class="w-16 h-16 bg-sky-600/20 rounded-2xl flex items-center justify-center mb-6 transition-transform duration-200 ease-out group-hover:scale-110 transform"
-							>
-								<BlocksIcon className="w-8 h-8 text-sky-600" />
-							</div>
-							<h3 class="text-2xl font-black text-foreground mb-4">
-								Future-proof
-							</h3>
-							<p
-								class="text-muted-foreground leading-snug text-lg/10 mb-4 font-medium"
-							>
-								A new architecture, designed for extensibility and supporting
-								future Zcash updates, such as staking and Memo Bundles.
-							</p>
-						</div>
-					</Card>
-				</div>
+<section class="band">
+	<div class="mx-auto max-w-6xl px-6 py-20 md:px-8 md:py-24">
+		<div class="reveal flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+			<div>
+				<h2 class="text-4xl leading-[1.05] md:text-6xl">What's coming</h2>
+				<p class="mt-4 max-w-2xl text-lg text-muted-foreground">
+					The next release of Zingo is built around a new sync engine and a
+					wallet architecture that can grow with the protocol.
+				</p>
 			</div>
+			<a
+				href={withBase("/zingo/blog")}
+				class={buttonVariants({ className: "self-start" })}
+			>
+				Read the blog
+			</a>
 		</div>
+
+		<ul class="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
+			{
+				items.map(({ icon: ItemIcon, tone, title, text }) => (
+					<li class="reveal">
+						<span class:list={["hex", tone]}>
+							<ItemIcon className="size-6" />
+						</span>
+						<h3 class="mt-5 text-2xl">{title}</h3>
+						<p class="mt-2 text-base leading-relaxed text-muted-foreground">
+							{text}
+						</p>
+					</li>
+				))
+			}
+		</ul>
 	</div>
 </section>
+
+<style>
+	.band {
+		position: relative;
+		isolation: isolate;
+		border-block: 1px solid var(--hairline);
+	}
+	/* A honeycomb drawn in the foreground color and faded out toward the edges. */
+	.band::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: var(--fg-default);
+		opacity: 0.06;
+		mask-image:
+			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cpath d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9zM0 15l12.98-7.5V0h-2v6.35L0 12.69v2.3zm0 18.5L12.98 41v8h-2v-6.85L0 35.81v-2.3zM15 0v7.5L27.99 15H28v-2.31h-.01L17 6.35V0h-2zm0 49v-8l12.99-7.5H28v2.31h-.01L17 42.15V49h-2z'/%3E%3C/svg%3E"),
+			radial-gradient(70% 90% at 50% 50%, black, transparent);
+		mask-composite: intersect;
+	}
+
+	.hex {
+		display: grid;
+		place-items: center;
+		width: 3.5rem;
+		height: 4rem;
+		clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+	}
+	.privacy {
+		background: linear-gradient(160deg, var(--accent-bright), var(--accent-deep));
+		color: var(--bg-canvas);
+	}
+	.sync {
+		background: linear-gradient(
+			160deg,
+			var(--fg-syncing),
+			oklch(from var(--fg-syncing) 0.55 c h)
+		);
+		color: var(--bg-canvas);
+	}
+	.future {
+		background: linear-gradient(160deg, var(--navy-glow), var(--bottom-sheet-border));
+		color: var(--fg-default);
+	}
+</style>

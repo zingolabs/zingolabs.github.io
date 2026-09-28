@@ -1,28 +1,27 @@
 ---
-import { SITE_TITLE } from "../consts";
-import { SunMediumIcon } from "lucide-react";
 import Icon from "./ui/Icon.astro";
+import { Link } from "./ui/link";
 import { withBase } from "@/lib/withBase";
 ---
 
-<header class="z-50 mx-2 md:mx-20">
-	<nav class="p-3 md:p-6 flex items-center justify-between">
-		<h2 class="flex items-center gap-1 leading-none text-lg">
-			<Icon
-				viewBox="0 0 36 36"
-				name="zingo"
-				variant="solid"
-				class="align-middle"
-			/>
-			<a href={withBase("/zingo")} class="font-serif align-middle leading-none"
-				>ZINGO</a
-			>
-		</h2>
-		<div class="flex items-center gap-3 md:gap-5 font-medium leading-none">
+<header class="pointer-events-none sticky top-0 z-50 px-4 py-3 md:py-6">
+	<nav
+		class="pointer-events-auto mx-auto flex h-14 max-w-4xl items-center justify-between gap-4 rounded-full border border-(--hairline) bg-(--bg-chrome)/70 pr-2 pl-5 backdrop-blur-xl backdrop-saturate-150 md:h-16"
+	>
+		<a
+			href={withBase("/zingo")}
+			class="flex items-center gap-2 font-serif text-lg leading-none"
+		>
+			<Icon viewBox="0 0 36 36" name="zingo" variant="solid" size={28} />
+			ZINGO
+		</a>
+		<div class="flex items-center gap-1 text-base font-medium leading-none md:gap-2">
 			<a
-				class="inline-flex items-center leading-none"
-				href={withBase("/zingo/blog")}>blog</a
+				href={withBase("/zingo/blog")}
+				class="rounded-full px-3 py-2 text-muted-foreground transition-colors duration-200 hover:text-foreground"
 			>
+				Blog
+			</a>
 			<a
 				class="inline-flex items-center leading-none"
 				href={withBase("/support")}>support</a
@@ -31,29 +30,23 @@ import { withBase } from "@/lib/withBase";
 				href="https://github.com/zingolabs"
 				target="_blank"
 				rel="noopener noreferrer"
-				class="inline-flex items-center gap-2 leading-none"
+				class="rounded-full p-2 text-muted-foreground transition-colors duration-200 hover:text-foreground"
 			>
-				<span class="sr-only">Go to Zingolabs's GitHub org</span>
-				<Icon name="github" variant="outline" class="size-6 align-middle" />
+				<span class="sr-only">Zingolabs on GitHub</span>
+				<Icon name="github" variant="outline" class="size-5" />
 			</a>
+			<Link href={withBase("/zingo/download")} variant="inverse" size="sm" className="ml-1 h-10">
+				Download
+			</Link>
 		</div>
 	</nav>
 </header>
-<style>
-	/* TODO: Convert these styles into tailwind styles */
-	h2 {
-		margin: 0;
-		font-size: 1em;
-	}
 
-	nav {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-	}
-	@media (max-width: 720px) {
-		.social-links {
-			display: none;
+<style>
+	@media (prefers-reduced-transparency: reduce) {
+		nav {
+			background: var(--bg-chrome);
+			backdrop-filter: none;
 		}
 	}
 </style>

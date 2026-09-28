@@ -171,7 +171,7 @@ const vt = (id: string, part: "image" | "card") =>
 		overflow: hidden;
 		aspect-ratio: 2 / 1;
 		border-radius: 0.5rem;
-		background: var(--muted);
+		background: var(--secondary);
 	}
 	.media :global(img) {
 		display: block;
@@ -203,7 +203,8 @@ const vt = (id: string, part: "image" | "card") =>
 		display: inline-flex;
 		padding: 0.1875rem;
 		border-radius: 999px;
-		background: rgb(0 0 0 / 0.06);
+		background: var(--card);
+		box-shadow: inset 0 0 0 1px var(--border);
 	}
 	[data-thumb] {
 		position: absolute;
@@ -213,8 +214,8 @@ const vt = (id: string, part: "image" | "card") =>
 		width: var(--w, 0);
 		transform: translateX(var(--x, 0));
 		border-radius: 999px;
-		background: var(--card);
-		box-shadow: 0 1px 3px rgb(0 0 0 / 0.15);
+		background: var(--secondary);
+		box-shadow: 0 1px 3px rgb(0 0 0 / 0.4);
 	}
 	.segmented[data-ready] [data-thumb] {
 		transition:

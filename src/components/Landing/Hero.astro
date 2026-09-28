@@ -1,3 +1,206 @@
 ---
-
+import Icon from "@/components/ui/Icon.astro";
+import { buttonVariants } from "@/components/ui/button";
+import Phone from "./Phone.astro";
+import { SOURCE_CODE_URL } from "@/data/downloads";
+import { withBase } from "@/lib/withBase";
+import history from "@/assets/app/history.png";
+import send from "@/assets/app/send.png";
+import messages from "@/assets/app/messages.png";
 ---
+
+<section class="hero relative px-4 pt-8 text-center md:pt-12">
+	<p class="eyebrow animate-rise">Zingo wallet</p>
+	<h1
+		class="animate-rise [animation-delay:60ms] mx-auto mt-6 max-w-5xl text-5xl leading-[1.02] md:text-7xl lg:text-[5.5rem]"
+	>
+		Your money. Nobody's business.
+	</h1>
+	<p
+		class="animate-rise [animation-delay:120ms] mx-auto mt-5 max-w-xl text-lg leading-snug text-foreground/85 md:text-xl"
+	>
+		Built for the people who need it most.
+	</p>
+	<div
+		class="animate-rise [animation-delay:180ms] mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
+	>
+		<a
+			href={withBase("/zingo/download")}
+			class={buttonVariants({ variant: "inverse", size: "lg", className: "w-full sm:w-auto" })}
+		>
+			<Icon viewBox="0 0 36 36" name="zingo" variant="solid" size={22} />
+			Download Zingo
+		</a>
+		<a
+			href={withBase("/zingo/blog/inside-zingo-development")}
+			class={buttonVariants({ variant: "secondary", size: "lg", className: "w-full sm:w-auto" })}
+		>
+			Latest news
+		</a>
+	</div>
+
+	<div class="stage">
+		<div class="side drift">
+			<Phone
+				src={send}
+				alt="The Send screen with an address, an amount and a memo"
+				width={250}
+				class="animate-rise [animation-delay:380ms]"
+			/>
+		</div>
+		<div class="center">
+			<Phone
+				src={history}
+				alt="The History screen with the shielded balance and recent transactions"
+				width={320}
+				loading="eager"
+				class="animate-rise [animation-delay:260ms]"
+			/>
+		</div>
+		<div class="side drift">
+			<Phone
+				src={messages}
+				alt="The Messages screen with an encrypted conversation"
+				width={250}
+				class="animate-rise [animation-delay:380ms]"
+			/>
+		</div>
+	</div>
+
+	<svg class="arcs" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+		<defs>
+			<linearGradient id="arc-fade" x1="0" x2="1" y1="0" y2="0">
+				<stop offset="0" style="stop-color: var(--fg-default); stop-opacity: 0"></stop>
+				<stop offset="0.5" style="stop-color: var(--fg-default); stop-opacity: 0.22"></stop>
+				<stop offset="1" style="stop-color: var(--fg-default); stop-opacity: 0"></stop>
+			</linearGradient>
+		</defs>
+		<path d="M0,20 C420,40 560,250 720,250 C880,250 1020,40 1440,20"></path>
+		<path d="M0,70 C420,90 560,290 720,290 C880,290 1020,90 1440,70"></path>
+		<path d="M0,120 C420,140 560,318 720,318 C880,318 1020,140 1440,120"></path>
+	</svg>
+
+	<div class="strip animate-fade-in [animation-delay:600ms]">
+		<div class="flex items-center gap-3">
+			<a href={SOURCE_CODE_URL} target="_blank" rel="noopener noreferrer" class="chip-link">
+				<Icon name="github" variant="outline" class="size-4" />
+				View source
+			</a>
+			<span class="h-6 w-px bg-(--hairline)" aria-hidden="true"></span>
+			<span class="flex items-center gap-2 text-foreground/85">
+				<span class="tag">ZEC</span>
+				Built for Zcash
+			</span>
+		</div>
+		<span class="flex items-center gap-2 rounded-lg border border-(--hairline) px-3 py-1.5 text-foreground/85">
+			Shielded payments
+			<span class="tag">Orchard</span>
+		</span>
+	</div>
+</section>
+
+<style>
+	.eyebrow {
+		display: inline-block;
+		margin: 0;
+		padding: 0.375rem 0.75rem;
+		border: 1px solid var(--hairline);
+		border-radius: 0.5rem;
+		background: color-mix(in oklab, var(--bg-chrome) 50%, transparent);
+		font-size: 0.75rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		line-height: 1;
+		text-transform: uppercase;
+		color: var(--fg-default);
+	}
+
+	.stage {
+		position: relative;
+		display: flex;
+		align-items: flex-start;
+		justify-content: center;
+		gap: clamp(0.75rem, 3vw, 2.5rem);
+		max-width: 64rem;
+		height: clamp(360px, 50vw, 620px);
+		margin: 4.5rem auto 0;
+		mask-image: linear-gradient(to bottom, black 40%, transparent 92%);
+	}
+	.center {
+		z-index: 1;
+		flex: none;
+		width: clamp(190px, 26vw, 320px);
+	}
+	.side {
+		--drift: 28px;
+		flex: none;
+		width: clamp(150px, 20vw, 250px);
+		margin-top: 5rem;
+		filter: brightness(0.75);
+	}
+
+	.arcs {
+		position: absolute;
+		inset: auto 0 5.5rem;
+		width: 100%;
+		height: clamp(160px, 22vw, 320px);
+		fill: none;
+		stroke: url(#arc-fade);
+		stroke-width: 1;
+		pointer-events: none;
+	}
+	.arcs path {
+		vector-effect: non-scaling-stroke;
+	}
+
+	.strip {
+		position: relative;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		max-width: 60rem;
+		margin: -3rem auto 0;
+		font-size: 0.9375rem;
+		font-weight: 500;
+	}
+	.chip-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		height: 2.25rem;
+		padding: 0 0.875rem;
+		border: 1px solid var(--hairline);
+		border-radius: 999px;
+		background: color-mix(in oklab, var(--bg-chrome) 60%, transparent);
+		font-size: 0.8125rem;
+		font-weight: 700;
+		letter-spacing: 0.02em;
+		text-transform: uppercase;
+		transition: border-color 200ms ease;
+	}
+	.tag {
+		padding: 0.125rem 0.4rem;
+		border: 1px solid var(--hairline);
+		border-radius: 0.375rem;
+		background: color-mix(in oklab, var(--fg-default) 8%, transparent);
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--fg-default);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.chip-link:hover {
+			border-color: color-mix(in oklab, var(--fg-default) 30%, transparent);
+		}
+	}
+
+	@media (max-width: 639px) {
+		.strip {
+			justify-content: center;
+		}
+	}
+</style>
