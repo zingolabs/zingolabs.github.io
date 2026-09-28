@@ -1,0 +1,1 @@
+import{n as e,t}from"./segmented.CG9k9Llx.js";var n=document.querySelector(`[data-filter]`),r=n?.querySelector(`.segmented`),i=[...n?.querySelectorAll(`li[data-category]`)??[]];r&&t(r,(t,n)=>{let r=t.dataset.category;e(()=>{i.forEach(e=>{e.hidden=r!==`All`&&e.dataset.category!==r})},n)});
