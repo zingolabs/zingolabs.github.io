@@ -2,6 +2,7 @@
 title: 'Inside Zingo’s Development: A deep dive into the architecture '
 description: ''
 pubDate: 'August 19 2025'
+heroImage: '../../assets/blog/leaf-dithered.png'
 type: interview
 ---
 <video

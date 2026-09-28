@@ -5,118 +5,284 @@ import BaseHead from "@/components/BaseHead.astro";
 import Footer from "@/components/Footer.astro";
 import FormattedDate from "@/components/FormattedDate.astro";
 import Header from "@/components/Header.astro";
-import { SITE_DESCRIPTION, SITE_TITLE } from "@/consts";
+import { POST_TYPES, SITE_TITLE } from "@/consts";
+import { postTransitionName } from "@/lib/utils";
 import { withBase } from "@/lib/withBase";
 
 const posts = (await getCollection("blog")).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
+
+const filters = [
+	{ type: "all", label: "All", count: posts.length },
+	...POST_TYPES.map((type) => ({
+		type,
+		label: type[0].toUpperCase() + type.slice(1),
+		count: posts.filter((p) => p.data.type === type).length,
+	})).filter((f) => f.count > 0),
+];
+
+const vt = (id: string, part: "image" | "card") =>
+	`view-transition-name: ${postTransitionName(id, part)}; view-transition-class: post post-${part}`;
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-		<style>
-			main {
-				width: 960px;
-			}
-			ul {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 2rem;
-				list-style-type: none;
-				margin: 0;
-				padding: 0;
-			}
-			ul li {
-				width: calc(50% - 1rem);
-			}
-			ul li * {
-				text-decoration: none;
-				transition: color 0.2s ease, box-shadow 0.2s ease;
-			}
-			ul li:first-child {
-				width: 100%;
-				margin-bottom: 1rem;
-				text-align: center;
-			}
-			ul li:first-child img {
-				width: 100%;
-			}
-			ul li:first-child .title {
-				font-size: 2.369rem;
-			}
-			ul li img {
-				margin-bottom: 0.5rem;
-				border-radius: 12px;
-			}
-			ul li a {
-				display: block;
-			}
-			.title {
-				margin: 0;
-				color: rgb(var(--black));
-				line-height: 1;
-			}
-			.date {
-				margin: 0;
-				color: rgb(var(--gray));
-			}
-			@media (hover: hover) and (pointer: fine) {
-				ul li a:hover h4,
-				ul li a:hover .date {
-					color: rgb(var(--accent));
-				}
-				ul a:hover img {
-					box-shadow: var(--box-shadow);
-				}
-			}
-			@media (max-width: 720px) {
-				ul {
-					gap: 0.5em;
-				}
-				ul li {
-					width: 100%;
-					text-align: center;
-				}
-				ul li:first-child {
-					margin-bottom: 0;
-				}
-				ul li:first-child .title {
-					font-size: 1.563em;
-				}
-			}
-		</style>
+		<BaseHead
+			title={`Blog | ${SITE_TITLE}`}
+			description="Release notes, interviews and development updates from the Zingo team."
+		/>
 	</head>
-	<body>
+	<body class="min-h-dvh flex flex-col">
 		<Header />
-		<main>
-			<section>
-				<ul>
+		<main class="flex-grow pt-10 pb-24 md:pt-20">
+			<header class="animate-rise mb-10 md:mb-14">
+				<h1 class="page-title text-5xl font-bold md:text-6xl">Blog</h1>
+				<p class="lede max-w-[40ch] text-lg text-muted-foreground">
+					Release notes, interviews and development updates from the Zingo team.
+				</p>
+			</header>
+
+			<div class="animate-rise -mx-4 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
+				<div class="segmented" role="group" aria-label="Filter by type" data-filter>
+					<span data-thumb aria-hidden="true"></span>
 					{
-						posts.map((post) => (
-							<li>
-								<a href={withBase(`/zingo/blog/${post.id}/`)}>
-									{post.data.heroImage && (
-										<Image
-											width={720}
-											height={360}
-											src={post.data.heroImage}
-											alt=""
-										/>
-									)}
-									<h4 class="title">{post.data.title}</h4>
-									<p class="date">
-										<FormattedDate date={post.data.pubDate} />
-									</p>
-								</a>
-							</li>
+						filters.map((f, i) => (
+							<button type="button" aria-pressed={i === 0 ? "true" : "false"} data-type={f.type}>
+								{f.label}
+								<span class="count">{f.count}</span>
+							</button>
 						))
 					}
-				</ul>
-			</section>
+				</div>
+			</div>
+
+			<ul class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+				{
+					posts.map((post, i) => (
+						<li
+							class="animate-rise"
+							data-type={post.data.type}
+							style={`${vt(post.id, "card")}; animation-delay: ${80 + Math.min(i, 5) * 60}ms`}
+						>
+							<a href={withBase(`/zingo/blog/${post.id}/`)} class="post">
+								<div class="media">
+									{post.data.heroImage && (
+										<Image
+											src={post.data.heroImage}
+											width={1020}
+											height={510}
+											format={post.data.heroImage.format === "png" ? "png" : "webp"}
+											alt=""
+											style={vt(post.id, "image")}
+										/>
+									)}
+								</div>
+								<div class="body">
+									<p class="eyebrow">{post.data.type}</p>
+									<h2 class="post-title text-xl">
+										{post.data.title}
+									</h2>
+									<p class="meta">
+										<FormattedDate date={post.data.pubDate} />
+									</p>
+								</div>
+							</a>
+						</li>
+					))
+				}
+			</ul>
 		</main>
 		<Footer />
 	</body>
 </html>
+
+<script>
+	import { segmented, withTransition } from "@/lib/segmented";
+
+	const group = document.querySelector<HTMLElement>("[data-filter]");
+	const cards = document.querySelectorAll<HTMLElement>("li[data-type]");
+
+	if (group) {
+		segmented(group, (button, animate) => {
+			const type = button.dataset.type;
+			cards.forEach((card) => card.classList.remove("animate-rise"));
+			withTransition(() => {
+				cards.forEach((card) => {
+					card.hidden = type !== "all" && card.dataset.type !== type;
+				});
+			}, animate);
+		});
+	}
+</script>
+
+<style>
+	main {
+		width: 1080px;
+	}
+	p {
+		margin: 0;
+	}
+	.page-title {
+		line-height: 1.05;
+		letter-spacing: -0.02em;
+	}
+	.lede {
+		margin-top: 1rem;
+		line-height: 1.4;
+	}
+	.post-title {
+		line-height: 1.15;
+		letter-spacing: -0.015em;
+	}
+	.eyebrow {
+		font-size: 0.8125rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--muted-foreground);
+	}
+	.meta {
+		font-size: 0.875rem;
+		color: var(--muted-foreground);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.post {
+		display: block;
+		height: 100%;
+		padding: 0.75rem;
+		border: 1px solid var(--border);
+		border-radius: 1rem;
+		background: var(--card);
+		transition: transform 500ms var(--spring-smooth);
+	}
+	.post:active {
+		transform: scale(0.985);
+		transition-duration: 100ms;
+		transition-timing-function: ease-out;
+	}
+	.post:focus-visible {
+		outline: 2px solid var(--ring);
+		outline-offset: 4px;
+	}
+	.media {
+		overflow: hidden;
+		aspect-ratio: 2 / 1;
+		border-radius: 0.5rem;
+		background: var(--muted);
+	}
+	.media :global(img) {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		border-radius: 0.5rem;
+		transition: transform 600ms var(--spring-smooth);
+	}
+	.body {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		padding: 1rem 0.5rem 0.5rem;
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.post:hover .media :global(img) {
+			transform: scale(1.03);
+		}
+		.post:hover .post-title {
+			text-decoration: underline;
+			text-decoration-thickness: 1px;
+			text-underline-offset: 0.2em;
+		}
+	}
+
+	.segmented {
+		position: relative;
+		display: inline-flex;
+		padding: 0.1875rem;
+		border-radius: 999px;
+		background: rgb(0 0 0 / 0.06);
+	}
+	[data-thumb] {
+		position: absolute;
+		top: 0.1875rem;
+		bottom: 0.1875rem;
+		left: 0;
+		width: var(--w, 0);
+		transform: translateX(var(--x, 0));
+		border-radius: 999px;
+		background: var(--card);
+		box-shadow: 0 1px 3px rgb(0 0 0 / 0.15);
+	}
+	.segmented[data-ready] [data-thumb] {
+		transition:
+			transform 500ms var(--spring-smooth),
+			width 500ms var(--spring-smooth);
+	}
+	.segmented button {
+		position: relative;
+		height: 2rem;
+		padding: 0 0.875rem;
+		border-radius: 999px;
+		font-size: 0.875rem;
+		font-weight: 600;
+		line-height: 1;
+		white-space: nowrap;
+		color: var(--muted-foreground);
+		cursor: pointer;
+		transition:
+			color 200ms ease-out,
+			opacity 200ms ease-out;
+	}
+	.segmented button[aria-pressed="true"] {
+		color: var(--foreground);
+	}
+	.segmented button:active {
+		opacity: 0.5;
+		transition-duration: 0ms;
+	}
+	.segmented button:focus-visible {
+		outline: 2px solid var(--ring);
+		outline-offset: -2px;
+	}
+	.count {
+		margin-left: 0.25rem;
+		font-weight: 500;
+		opacity: 0.5;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.post,
+		.media :global(img),
+		.segmented[data-ready] [data-thumb] {
+			transition: none;
+		}
+		.post:active,
+		.post:hover .media :global(img) {
+			transform: none;
+		}
+	}
+</style>
+
+<style is:global>
+	::view-transition-old(.post):only-child {
+		animation: 200ms ease-in both post-leave;
+	}
+	::view-transition-new(.post):only-child {
+		animation: 500ms var(--spring-smooth) both post-enter;
+	}
+	@keyframes post-leave {
+		to {
+			opacity: 0;
+			transform: scale(0.96);
+		}
+	}
+	@keyframes post-enter {
+		from {
+			opacity: 0;
+			transform: scale(0.96);
+		}
+	}
+</style>

@@ -21,9 +21,4 @@ export default defineConfig({
 	vite: {
 		plugins: [tailwindcss()],
 	},
-
-	redirects: {
-		// "/" is handled by src/pages/index.astro so the redirect respects `base`.
-		"/zingo/blog": "/zingo/blog/inside-zingo-development",
-	},
 });

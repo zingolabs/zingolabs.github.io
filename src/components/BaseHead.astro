@@ -30,6 +30,12 @@ const { title, description, image = FallbackImage } = Astro.props;
 />
 <meta name="generator" content={Astro.generator} />
 
+<script is:inline>
+	addEventListener("pagereveal", (event) => {
+		document.documentElement.toggleAttribute("data-view-transition", Boolean(event.viewTransition));
+	});
+</script>
+
 <!-- Font preloads -->
 <link
 	rel="preload"
