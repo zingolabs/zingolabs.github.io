@@ -76,7 +76,6 @@
 }
 
 :root {
-	/* Critically damped spring (damping 1.0, response 0.4s), sampled for a 500ms duration. */
 	--spring-smooth: linear(
 		0, 0.043, 0.14, 0.258, 0.376, 0.487, 0.584, 0.667, 0.736, 0.793, 0.838,
 		0.874, 0.903, 0.925, 0.943, 0.956, 0.967, 0.975, 0.981, 0.986, 0.989,
@@ -210,9 +209,6 @@ hr {
 	}
 }
 
-/* Cross-document view transitions. Post titles share a view-transition-name
-   between the blog index and the post page, so the title travels to its new
-   place and back again on browser back. */
 @media (prefers-reduced-motion: no-preference) {
 	@view-transition {
 		navigation: auto;
@@ -226,6 +222,9 @@ hr {
 ::view-transition-new(root) {
 	animation-duration: 200ms;
 	animation-timing-function: ease-out;
+}
+::view-transition-group(.post-image) {
+	z-index: 1;
 }
 
 @theme inline {
@@ -350,6 +349,10 @@ hr {
 	}
 	.animate-scale-in {
 		animation: scale-in 0.5s ease-out both;
+	}
+
+	:root[data-view-transition] :is(.animate-fade-in, .animate-rise, .animate-scale-in) {
+		animation: none;
 	}
 
 	/* Reduced motion: keep the fade, drop the movement/scale. */

@@ -20,9 +20,5 @@ export default defineConfig({
 
 	vite: {
 		plugins: [tailwindcss()],
-		define: {
-			// Prototype pages (src/pages/prototype) build in PR previews too, never in production.
-			"import.meta.env.PR_PREVIEW": JSON.stringify(Boolean(process.env.PR_PREVIEW_PATH)),
-		},
 	},
 });
