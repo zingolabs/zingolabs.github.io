@@ -4,15 +4,12 @@ import { buttonVariants } from "@/components/ui/button";
 import Phone from "./Phone.astro";
 import { SOURCE_CODE_URL } from "@/data/downloads";
 import { withBase } from "@/lib/withBase";
-import history from "@/assets/app/history.png";
-import send from "@/assets/app/send.png";
-import messages from "@/assets/app/messages.png";
+import receive from "@/assets/app/receive.png";
 ---
 
-<section class="hero relative px-4 pt-8 text-center md:pt-12">
-	<p class="eyebrow animate-rise">Zingo wallet</p>
+<section class="hero relative px-4 pt-14 text-center md:pt-20">
 	<h1
-		class="animate-rise [animation-delay:60ms] mx-auto mt-6 max-w-5xl text-5xl leading-[1.02] md:text-7xl lg:text-[5.5rem]"
+		class="animate-rise mx-auto max-w-5xl text-5xl leading-[1.02] md:text-7xl lg:text-[5.5rem]"
 	>
 		Your money. Nobody's business.
 	</h1>
@@ -40,31 +37,13 @@ import messages from "@/assets/app/messages.png";
 	</div>
 
 	<div class="stage">
-		<div class="side drift">
-			<Phone
-				src={send}
-				alt="The Send screen with an address, an amount and a memo"
-				width={250}
-				class="animate-rise [animation-delay:380ms]"
-			/>
-		</div>
-		<div class="center">
-			<Phone
-				src={history}
-				alt="The History screen with the shielded balance and recent transactions"
-				width={320}
-				loading="eager"
-				class="animate-rise [animation-delay:260ms]"
-			/>
-		</div>
-		<div class="side drift">
-			<Phone
-				src={messages}
-				alt="The Messages screen with an encrypted conversation"
-				width={250}
-				class="animate-rise [animation-delay:380ms]"
-			/>
-		</div>
+		<Phone
+			src={receive}
+			alt="The Receive screen with a shielded Orchard address and its QR code"
+			width={340}
+			loading="eager"
+			class="animate-rise [animation-delay:260ms]"
+		/>
 	</div>
 
 	<svg class="arcs" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
@@ -92,51 +71,20 @@ import messages from "@/assets/app/messages.png";
 				Built for Zcash
 			</span>
 		</div>
-		<span class="flex items-center gap-2 rounded-lg border border-(--hairline) px-3 py-1.5 text-foreground/85">
-			Shielded payments
-			<span class="tag">Orchard</span>
-		</span>
 	</div>
 </section>
 
 <style>
-	.eyebrow {
-		display: inline-block;
-		margin: 0;
-		padding: 0.375rem 0.75rem;
-		border: 1px solid var(--hairline);
-		border-radius: 0.5rem;
-		background: color-mix(in oklab, var(--bg-chrome) 50%, transparent);
-		font-size: 0.75rem;
-		font-weight: 600;
-		letter-spacing: 0.08em;
-		line-height: 1;
-		text-transform: uppercase;
-		color: var(--fg-default);
-	}
-
 	.stage {
-		position: relative;
 		display: flex;
-		align-items: flex-start;
 		justify-content: center;
-		gap: clamp(0.75rem, 3vw, 2.5rem);
-		max-width: 64rem;
-		height: clamp(360px, 50vw, 620px);
+		height: clamp(440px, 54vw, 660px);
 		margin: 4.5rem auto 0;
-		mask-image: linear-gradient(to bottom, black 40%, transparent 92%);
+		mask-image: linear-gradient(to bottom, black 55%, transparent 95%);
 	}
-	.center {
-		z-index: 1;
+	.stage > :global(figure) {
 		flex: none;
-		width: clamp(190px, 26vw, 320px);
-	}
-	.side {
-		--drift: 28px;
-		flex: none;
-		width: clamp(150px, 20vw, 250px);
-		margin-top: 5rem;
-		filter: brightness(0.75);
+		width: clamp(250px, 28vw, 340px);
 	}
 
 	.arcs {
@@ -156,10 +104,7 @@ import messages from "@/assets/app/messages.png";
 	.strip {
 		position: relative;
 		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
+		justify-content: center;
 		max-width: 60rem;
 		margin: -3rem auto 0;
 		font-size: 0.9375rem;
@@ -195,12 +140,6 @@ import messages from "@/assets/app/messages.png";
 	@media (hover: hover) and (pointer: fine) {
 		.chip-link:hover {
 			border-color: color-mix(in oklab, var(--fg-default) 30%, transparent);
-		}
-	}
-
-	@media (max-width: 639px) {
-		.strip {
-			justify-content: center;
 		}
 	}
 </style>

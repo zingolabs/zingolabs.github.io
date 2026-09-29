@@ -375,24 +375,12 @@ hr {
 			transform: translateY(40px) scale(0.98);
 		}
 	}
-	@keyframes drift {
-		from {
-			transform: translateY(var(--drift, 48px));
-		}
-		to {
-			transform: translateY(calc(var(--drift, 48px) * -1));
-		}
-	}
 	@supports (animation-timeline: view()) {
 		@media (prefers-reduced-motion: no-preference) {
 			.reveal {
 				animation: reveal linear both;
 				animation-timeline: view();
 				animation-range: entry 0% entry 90%;
-			}
-			.drift {
-				animation: drift linear both;
-				animation-timeline: view();
 			}
 		}
 	}

@@ -15,20 +15,30 @@ const { src, alt, class: className, width = 300, loading = "lazy" } = Astro.prop
 ---
 
 <figure class:list={["phone", className]}>
-	<Image
-		src={src}
-		alt={alt}
-		widths={[width, width * 2]}
-		sizes={`(min-width: 768px) ${width}px, 60vw`}
-		loading={loading}
-	/>
+	<div class="bezel">
+		<Image
+			src={src}
+			alt={alt}
+			widths={[width, width * 2]}
+			sizes={`(min-width: 768px) ${width}px, 70vw`}
+			loading={loading}
+		/>
+	</div>
 </figure>
 
 <style>
+	/*
+	 * The figure is the size container, so the bezel and the screen corners
+	 * scale with it. The radii follow the iPhone 17 Pro screen, about 55pt on
+	 * a 402pt width.
+	 */
 	.phone {
+		container-type: inline-size;
 		margin: 0;
-		padding: 0.5rem;
-		border-radius: 2.5rem;
+	}
+	.bezel {
+		padding: 3cqi;
+		border-radius: 16.5cqi;
 		background: linear-gradient(
 			160deg,
 			color-mix(in oklab, var(--fg-muted) 30%, var(--bg-chrome)),
@@ -39,10 +49,10 @@ const { src, alt, class: className, width = 300, loading = "lazy" } = Astro.prop
 			inset 0 1px 0 color-mix(in oklab, var(--fg-default) 25%, transparent),
 			0 60px 120px -40px rgb(0 0 0 / 0.85);
 	}
-	.phone :global(img) {
+	.bezel :global(img) {
 		display: block;
 		width: 100%;
 		height: auto;
-		border-radius: 2rem;
+		border-radius: 13.5cqi;
 	}
 </style>
