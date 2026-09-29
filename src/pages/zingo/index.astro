@@ -8,6 +8,12 @@ import Background from "@/components/ui/Background/background.astro";
 import Features from "@/components/Landing/Features.astro";
 import { Link } from "@/components/ui/link";
 import { withBase } from "@/lib/withBase";
+import { getCollection } from "astro:content";
+import { ChevronRightIcon } from "lucide-react";
+
+const [latest] = (await getCollection("blog")).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
 ---
 
 <!doctype html>
@@ -19,31 +25,46 @@ import { withBase } from "@/lib/withBase";
 		<Background />
 		<Header />
 		<main
-			class="flex flex-col items-center justify-center gap-4 lg:gap-8 pt-28 md:pt-56 pb-12 lg:pb-16 flex-grow"
+			class="flex flex-col items-center px-4 pt-24 md:pt-32 lg:pt-36 pb-20 lg:pb-28"
 		>
-			<h1
-				class="animate-rise text-center font-black text-4xl md:text-5xl lg:text-6xl"
+			<a
+				href={withBase(`/zingo/blog/${latest.id}`)}
+				class="hero-drop press group inline-flex items-center gap-2 rounded-full border-2 border-muted-primary bg-primary py-1 pl-1 pr-3 text-sm font-medium text-primary-foreground shadow-xs hover:brightness-110 hover:saturate-110"
 			>
-				Your money. Nobody's business.
+				<span
+					class="rounded-full bg-primary-foreground px-2 py-0.5 text-xs font-black text-primary"
+					>New</span
+				>
+				{latest.data.title}
+				<ChevronRightIcon
+					className="chevron size-4 group-hover:translate-x-0.5"
+					aria-hidden="true"
+				/>
+			</a>
+			<h1
+				class="mt-6 lg:mt-8 text-center font-black text-5xl md:text-6xl lg:text-7xl leading-[0.95] tracking-tight [text-wrap:balance]"
+			>
+				<span class="hero-rise inline-block font-heading" style="--delay: 70ms"
+					>Your money.</span
+				>
+				<span class="hero-rise inline-block font-heading" style="--delay: 140ms"
+					>Nobody's business.</span
+				>
 			</h1>
-			<h5
-				class="animate-rise [animation-delay:80ms] font-medium text-center text-gray-500 text-lg leading-snug max-w-[52ch] sm:max-w-[30ch] [text-wrap:balance]"
+			<p
+				class="hero-rise mt-5 lg:mt-6 font-medium text-center text-gray-500 text-lg md:text-xl leading-snug [text-wrap:balance]"
+				style="--delay: 210ms"
 			>
 				Built for the people who need it most.
-			</h5>
+			</p>
 			<div
-				class="animate-scale-in [animation-delay:160ms] flex flex-col md:flex-row items-center justify-center gap-2"
+				class="hero-pop mt-8 lg:mt-10 w-full md:w-auto"
+				style="--delay: 280ms"
 			>
 				<Link
 					href={withBase("/zingo/download")}
-					className="md:mr-4 hover:brightness-110 hover:saturate-110 w-full md:w-auto"
+					className="press hover:brightness-110 hover:saturate-110 w-full md:w-auto"
 					>Download</Link
-				>
-
-				<Link
-					variant={"secondary"}
-					href={withBase("/zingo/blog/inside-zingo-development")}
-					>Latest news</Link
 				>
 			</div>
 			<!-- <Button variant={"outline"}>Legacy version</Button> -->
@@ -53,3 +74,84 @@ import { withBase } from "@/lib/withBase";
 		<Footer />
 	</body>
 </html>
+
+<style>
+	main {
+		--ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+	}
+
+	/* Runs once per visit, so it gets a longer, softer curve than UI
+	   feedback does. The blur hides the moment the glyphs are half faded. */
+	@keyframes hero-rise {
+		from {
+			opacity: 0;
+			transform: translateY(14px);
+			filter: blur(6px);
+		}
+	}
+	@keyframes hero-drop {
+		from {
+			opacity: 0;
+			transform: translateY(-8px) scale(0.96);
+		}
+	}
+	@keyframes hero-pop {
+		from {
+			opacity: 0;
+			transform: translateY(6px) scale(0.97);
+		}
+	}
+	@keyframes hero-fade {
+		from {
+			opacity: 0;
+		}
+	}
+
+	.hero-rise,
+	.hero-drop,
+	.hero-pop {
+		animation-duration: 700ms;
+		animation-timing-function: var(--spring-smooth);
+		animation-delay: var(--delay, 0ms);
+		animation-fill-mode: backwards;
+	}
+	.hero-rise {
+		animation-name: hero-rise;
+	}
+	.hero-drop {
+		animation-name: hero-drop;
+		animation-duration: 600ms;
+	}
+	.hero-pop {
+		animation-name: hero-pop;
+		animation-duration: 600ms;
+	}
+
+	main :global(.press) {
+		transition:
+			transform 160ms var(--ease-out-strong),
+			filter 200ms ease;
+	}
+	main :global(.press:active) {
+		transform: scale(0.97);
+	}
+	main :global(.chevron) {
+		transition: translate 200ms var(--ease-out-strong);
+	}
+
+	:global(:root[data-view-transition]) :is(.hero-rise, .hero-drop, .hero-pop) {
+		animation: none;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.hero-rise,
+		.hero-drop,
+		.hero-pop {
+			animation-name: hero-fade;
+			animation-duration: 300ms;
+		}
+		main :global(.press:active) {
+			transform: none;
+		}
+	}
+</style>
