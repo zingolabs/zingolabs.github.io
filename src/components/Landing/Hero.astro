@@ -1,26 +1,37 @@
 ---
+import { getCollection } from "astro:content";
+import { ChevronRightIcon } from "lucide-react";
 import Icon from "@/components/ui/Icon.astro";
 import { buttonVariants } from "@/components/ui/button";
 import Phone from "./Phone.astro";
 import { SOURCE_CODE_URL } from "@/data/downloads";
 import { withBase } from "@/lib/withBase";
 import receive from "@/assets/app/receive.png";
+
+const [latest] = (await getCollection("blog")).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
 ---
 
-<section class="hero relative px-4 pt-14 text-center md:pt-20">
+<section class="hero relative px-4 pt-10 text-center md:pt-16">
+	<a href={withBase(`/zingo/blog/${latest.id}`)} class="announcement hero-drop group">
+		<span class="badge">New</span>
+		{latest.data.title}
+		<ChevronRightIcon className="chevron size-4" aria-hidden="true" />
+	</a>
 	<h1
-		class="animate-rise mx-auto max-w-5xl text-5xl leading-[1.02] md:text-7xl lg:text-[5.5rem]"
+		class="mx-auto mt-6 max-w-5xl text-5xl leading-[1.02] [text-wrap:balance] md:mt-8 md:text-7xl lg:text-[5.5rem]"
 	>
-		Your money. Nobody's business.
+		<span class="hero-rise inline-block" style="--delay: 70ms">Your money.</span>
+		<span class="hero-rise inline-block" style="--delay: 140ms">Nobody's business.</span>
 	</h1>
 	<p
-		class="animate-rise [animation-delay:120ms] mx-auto mt-5 max-w-xl text-lg leading-snug text-foreground/85 md:text-xl"
+		class="hero-rise mx-auto mt-5 max-w-xl text-lg leading-snug text-foreground/85 md:text-xl"
+		style="--delay: 210ms"
 	>
 		Built for the people who need it most.
 	</p>
-	<div
-		class="animate-rise [animation-delay:180ms] mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
-	>
+	<div class="hero-pop mt-9" style="--delay: 280ms">
 		<a
 			href={withBase("/zingo/download")}
 			class={buttonVariants({ variant: "inverse", size: "lg", className: "w-full sm:w-auto" })}
@@ -28,22 +39,17 @@ import receive from "@/assets/app/receive.png";
 			<Icon viewBox="0 0 36 36" name="zingo" variant="solid" size={22} />
 			Download Zingo
 		</a>
-		<a
-			href={withBase("/zingo/blog/inside-zingo-development")}
-			class={buttonVariants({ variant: "secondary", size: "lg", className: "w-full sm:w-auto" })}
-		>
-			Latest news
-		</a>
 	</div>
 
 	<div class="stage">
-		<Phone
-			src={receive}
-			alt="The Receive screen with a shielded Orchard address and its QR code"
-			width={340}
-			loading="eager"
-			class="animate-rise [animation-delay:260ms]"
-		/>
+		<div class="hero-pop" style="--delay: 380ms">
+			<Phone
+				src={receive}
+				alt="The Receive screen with a shielded Orchard address and its QR code"
+				width={340}
+				loading="eager"
+			/>
+		</div>
 	</div>
 
 	<svg class="arcs" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
@@ -75,6 +81,116 @@ import receive from "@/assets/app/receive.png";
 </section>
 
 <style>
+	.announcement {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.25rem 0.75rem 0.25rem 0.25rem;
+		border: 1px solid var(--hairline);
+		border-radius: 999px;
+		background: color-mix(in oklab, var(--bg-chrome) 60%, transparent);
+		backdrop-filter: blur(12px);
+		font-size: 0.875rem;
+		font-weight: 500;
+		line-height: 1.25rem;
+		color: var(--fg-default);
+		transition:
+			border-color 200ms ease,
+			transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+	}
+	.announcement:active {
+		transform: scale(0.97);
+	}
+	.badge {
+		padding: 0.125rem 0.5rem;
+		border-radius: 999px;
+		background: var(--primary);
+		font-size: 0.75rem;
+		font-weight: 800;
+		color: var(--primary-foreground);
+	}
+	.announcement :global(.chevron) {
+		color: var(--fg-muted);
+		transition: translate 200ms cubic-bezier(0.23, 1, 0.32, 1);
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.announcement:hover {
+			border-color: color-mix(in oklab, var(--fg-default) 30%, transparent);
+		}
+		.announcement:hover :global(.chevron) {
+			translate: 2px 0;
+		}
+	}
+	@media (prefers-reduced-transparency: reduce) {
+		.announcement {
+			background: var(--bg-chrome);
+			backdrop-filter: none;
+		}
+	}
+
+	/*
+	 * The entrance runs once per visit, so it gets a longer, softer curve
+	 * than UI feedback does. The blur hides the moment the glyphs are half
+	 * faded.
+	 */
+	@keyframes hero-rise {
+		from {
+			opacity: 0;
+			transform: translateY(14px);
+			filter: blur(6px);
+		}
+	}
+	@keyframes hero-drop {
+		from {
+			opacity: 0;
+			transform: translateY(-8px) scale(0.96);
+		}
+	}
+	@keyframes hero-pop {
+		from {
+			opacity: 0;
+			transform: translateY(6px) scale(0.97);
+		}
+	}
+	@keyframes hero-fade {
+		from {
+			opacity: 0;
+		}
+	}
+	.hero-rise,
+	.hero-drop,
+	.hero-pop {
+		animation-duration: 700ms;
+		animation-timing-function: var(--spring-smooth);
+		animation-delay: var(--delay, 0ms);
+		animation-fill-mode: backwards;
+	}
+	.hero-rise {
+		animation-name: hero-rise;
+	}
+	.hero-drop {
+		animation-name: hero-drop;
+		animation-duration: 600ms;
+	}
+	.hero-pop {
+		animation-name: hero-pop;
+		animation-duration: 600ms;
+	}
+	:global(:root[data-view-transition]) :is(.hero-rise, .hero-drop, .hero-pop) {
+		animation: none;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.hero-rise,
+		.hero-drop,
+		.hero-pop {
+			animation-name: hero-fade;
+			animation-duration: 300ms;
+		}
+		.announcement:active {
+			transform: none;
+		}
+	}
+
 	.stage {
 		display: flex;
 		justify-content: center;
@@ -82,7 +198,7 @@ import receive from "@/assets/app/receive.png";
 		margin: 4.5rem auto 0;
 		mask-image: linear-gradient(to bottom, black 55%, transparent 95%);
 	}
-	.stage > :global(figure) {
+	.stage > div {
 		flex: none;
 		width: clamp(250px, 28vw, 340px);
 	}

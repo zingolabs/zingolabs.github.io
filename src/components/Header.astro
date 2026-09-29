@@ -18,19 +18,21 @@ import { withBase } from "@/lib/withBase";
 		<div class="flex items-center gap-1 text-base font-medium leading-none md:gap-2">
 			<a
 				href={withBase("/zingo/blog")}
-				class="rounded-full px-3 py-2 text-muted-foreground transition-colors duration-200 hover:text-foreground"
+				class="rounded-full px-2 py-2 text-muted-foreground md:px-3 transition-colors duration-200 hover:text-foreground"
 			>
 				Blog
 			</a>
 			<a
-				class="inline-flex items-center leading-none"
-				href={withBase("/support")}>support</a
+				href={withBase("/support")}
+				class="rounded-full px-2 py-2 text-muted-foreground md:px-3 transition-colors duration-200 hover:text-foreground"
 			>
+				Support
+			</a>
 			<a
 				href="https://github.com/zingolabs"
 				target="_blank"
 				rel="noopener noreferrer"
-				class="rounded-full p-2 text-muted-foreground transition-colors duration-200 hover:text-foreground"
+				class="hidden rounded-full p-2 text-muted-foreground transition-colors duration-200 hover:text-foreground sm:inline-flex"
 			>
 				<span class="sr-only">Zingolabs on GitHub</span>
 				<Icon name="github" variant="outline" class="size-5" />
