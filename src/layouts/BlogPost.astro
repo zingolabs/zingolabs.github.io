@@ -39,6 +39,13 @@ const { id, title, description, pubDate, updatedDate, heroImage } = Astro.props;
 				padding: 1em;
 				color: var(--foreground);
 			}
+			/* Videos often open on a frame close to the canvas color, so they
+			   get an edge and a lift to read as media. */
+			.prose :global(video) {
+				border: 1px solid color-mix(in oklab, var(--fg-default) 16%, transparent);
+				background: var(--bg-chrome);
+				box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.8);
+			}
 			.title {
 				margin-bottom: 1em;
 				padding: 1em 0;

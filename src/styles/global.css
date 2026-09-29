@@ -364,6 +364,15 @@ hr {
 		}
 	}
 
+	/* The name next to the logo, set like the hero heading. */
+	.wordmark {
+		font-family: var(--font-heading);
+		font-weight: 700;
+		letter-spacing: -0.035em;
+		line-height: 1;
+		color: var(--foreground);
+	}
+
 	/*
 	 * Scroll-linked motion. The animation is tied to the element's position in
 	 * the viewport, so it follows the scroll and reverses with it. Browsers

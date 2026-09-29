@@ -52,19 +52,6 @@ const [latest] = (await getCollection("blog")).sort(
 		</div>
 	</div>
 
-	<svg class="arcs" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
-		<defs>
-			<linearGradient id="arc-fade" x1="0" x2="1" y1="0" y2="0">
-				<stop offset="0" style="stop-color: var(--fg-default); stop-opacity: 0"></stop>
-				<stop offset="0.5" style="stop-color: var(--fg-default); stop-opacity: 0.22"></stop>
-				<stop offset="1" style="stop-color: var(--fg-default); stop-opacity: 0"></stop>
-			</linearGradient>
-		</defs>
-		<path d="M0,20 C420,40 560,250 720,250 C880,250 1020,40 1440,20"></path>
-		<path d="M0,70 C420,90 560,290 720,290 C880,290 1020,90 1440,70"></path>
-		<path d="M0,120 C420,140 560,318 720,318 C880,318 1020,140 1440,120"></path>
-	</svg>
-
 	<div class="strip animate-fade-in [animation-delay:600ms]">
 		<div class="flex items-center gap-3">
 			<a href={SOURCE_CODE_URL} target="_blank" rel="noopener noreferrer" class="chip-link">
@@ -201,20 +188,6 @@ const [latest] = (await getCollection("blog")).sort(
 	.stage > div {
 		flex: none;
 		width: clamp(250px, 28vw, 340px);
-	}
-
-	.arcs {
-		position: absolute;
-		inset: auto 0 5.5rem;
-		width: 100%;
-		height: clamp(160px, 22vw, 320px);
-		fill: none;
-		stroke: url(#arc-fade);
-		stroke-width: 1;
-		pointer-events: none;
-	}
-	.arcs path {
-		vector-effect: non-scaling-stroke;
 	}
 
 	.strip {
