@@ -8,12 +8,9 @@ import { withBase } from "@/lib/withBase";
 	<nav
 		class="pointer-events-auto mx-auto flex h-14 max-w-4xl items-center justify-between gap-4 rounded-full border border-(--hairline) bg-(--bg-chrome)/70 pr-2 pl-5 backdrop-blur-xl backdrop-saturate-150 md:h-16"
 	>
-		<a
-			href={withBase("/zingo")}
-			class="flex items-center gap-2 font-serif text-lg leading-none"
-		>
-			<Icon viewBox="0 0 36 36" name="zingo" variant="solid" size={28} />
-			ZINGO
+		<a href={withBase("/zingo")} class="flex items-center">
+			<Icon viewBox="0 0 36 36" name="zingo" variant="solid" size={32} />
+			<span class="sr-only">Zingo home</span>
 		</a>
 		<div class="flex items-center gap-1 text-base font-medium leading-none md:gap-2">
 			<a

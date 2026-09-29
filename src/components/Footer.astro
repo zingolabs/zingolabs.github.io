@@ -74,9 +74,9 @@ const columns = [
 		class="mx-auto flex max-w-6xl flex-col gap-6 border-t border-(--hairline) px-6 py-8 sm:flex-row sm:items-center sm:justify-between md:px-8"
 	>
 		<div class="flex items-center gap-4">
-			<a href={withBase("/zingo")} class="flex items-center gap-2 font-serif text-xl leading-none">
+			<a href={withBase("/zingo")} class="flex items-center">
 				<Icon viewBox="0 0 36 36" name="zingo" variant="solid" size={32} />
-				ZINGO
+				<span class="sr-only">Zingo home</span>
 			</a>
 			<span class="h-6 w-px bg-(--hairline)" aria-hidden="true"></span>
 			<span class="text-sm leading-none text-muted-foreground">
