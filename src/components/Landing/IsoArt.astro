@@ -1,0 +1,340 @@
+---
+interface Props {
+	scene: "privacy" | "sync" | "modules";
+	class?: string;
+}
+
+const { scene, class: className } = Astro.props;
+
+type Tone = "neutral" | "accent" | "ghost";
+type Box = { x: number; y: number; z: number; w: number; d: number; h: number };
+// Roles in the sync conveyor loop, which runs while the card is hovered.
+type Motion = "move" | "exit" | "enter" | "cross" | "note";
+type Shape =
+	| ({ kind: "box"; tone: Tone; float?: boolean; motion?: Motion } & Box)
+	| ({ kind: "glass-back" } & Box)
+	| ({ kind: "glass" } & Box)
+	| { kind: "beam"; x: number; y: number; d: number; h: number }
+	| { kind: "slot"; x: number; y: number; z: number; w: number; d: number }
+	| { kind: "guide"; x: number; y: number; z1: number; z2: number; float?: boolean; motion?: Motion };
+
+// Isometric projection: x runs down-right, y runs down-left, z runs up.
+const unit = 16;
+const cos30 = Math.cos(Math.PI / 6);
+const origin = { privacy: 138, sync: 124, modules: 138 }[scene];
+// How far the waiting piece drops when the card is hovered.
+const drop = { privacy: 2.4, sync: 0, modules: 3 }[scene] * unit;
+// The conveyor advances one block pitch (2 units back along x) per cycle.
+const pitch = -2;
+const pt = (x: number, y: number, z: number) =>
+	`${(120 + (x - y) * cos30 * unit).toFixed(1)},${(origin + (x + y) * 0.5 * unit - z * unit).toFixed(1)}`;
+const path = (...corners: [number, number, number][]) => corners.map((c) => pt(...c)).join(" ");
+
+const faces = ({ x, y, z, w, d, h }: Box) => ({
+	top: path([x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]),
+	left: path([x, y + d, z], [x + w, y + d, z], [x + w, y + d, z + h], [x, y + d, z + h]),
+	right: path([x + w, y, z], [x + w, y + d, z], [x + w, y + d, z + h], [x + w, y, z + h]),
+});
+
+// The three edges that meet at the back corner are hidden from this angle.
+const hidden = ({ x, y, z, w, d, h }: Box) => [
+	path([x, y, z], [x + w, y, z]),
+	path([x, y, z], [x, y + d, z]),
+	path([x, y, z], [x, y, z + h]),
+];
+
+// Shapes are listed back to front, so later ones paint over earlier ones.
+const scenes: Record<Props["scene"], Shape[]> = {
+	// A note in an open glass case, with the lid waiting above it.
+	privacy: [
+		{ kind: "glass-back", x: -2.2, y: -2.2, z: 0, w: 4.4, d: 4.4, h: 2.6 },
+		{ kind: "box", x: -0.8, y: -0.8, z: 0.4, w: 1.6, d: 1.6, h: 1.6, tone: "accent" },
+		{ kind: "glass", x: -2.2, y: -2.2, z: 0, w: 4.4, d: 4.4, h: 2.6 },
+		{ kind: "guide", x: -2.2, y: 2.2, z1: 2.6, z2: 5, float: true },
+		{ kind: "guide", x: 2.2, y: 2.2, z1: 2.6, z2: 5, float: true },
+		{ kind: "guide", x: 2.2, y: -2.2, z1: 2.6, z2: 5, float: true },
+		{ kind: "box", x: -2.2, y: -2.2, z: 5, w: 4.4, d: 4.4, h: 0.4, tone: "neutral", float: true },
+	],
+	// Blocks advance through a fixed scanner. Each one turns solid as it
+	// clears the scanner, and a spendable note rises from it. The block at
+	// the back fades out and a new one fades in at the front, so each cycle
+	// ends on the frame it started from.
+	sync: [
+		{ kind: "box", x: -5, y: -1.5, z: 0, w: 1.6, d: 3, h: 0.9, tone: "neutral", motion: "exit" },
+		{ kind: "box", x: -3, y: -1.5, z: 0, w: 1.6, d: 3, h: 0.9, tone: "neutral", motion: "move" },
+		{ kind: "box", x: -1, y: -1.5, z: 0, w: 1.6, d: 3, h: 0.9, tone: "ghost", motion: "cross" },
+		{ kind: "box", x: 1, y: -1.5, z: 0, w: 1.6, d: 3, h: 0.9, tone: "ghost", motion: "move" },
+		{ kind: "box", x: 3, y: -1.5, z: 0, w: 1.6, d: 3, h: 0.9, tone: "ghost", motion: "move" },
+		{ kind: "box", x: 5, y: -1.5, z: 0, w: 1.6, d: 3, h: 0.9, tone: "ghost", motion: "enter" },
+		{ kind: "guide", x: -2.2, y: 0, z1: 0.9, z2: 2.4, motion: "note" },
+		{ kind: "box", x: -2.7, y: -0.5, z: 2.4, w: 1, d: 1, h: 1, tone: "accent", motion: "note" },
+		// The scanner cuts through the blocks, so it paints over them.
+		{ kind: "beam", x: -1.2, y: -2.5, d: 5, h: 3 },
+	],
+	// A base with room for one more module, which waits above its slot.
+	modules: [
+		{ kind: "box", x: -3.2, y: -3.2, z: 0, w: 6.4, d: 6.4, h: 0.5, tone: "neutral" },
+		{ kind: "box", x: -2.9, y: -2.9, z: 0.5, w: 2.6, d: 2.6, h: 2.4, tone: "neutral" },
+		{ kind: "box", x: 0.3, y: -2.9, z: 0.5, w: 2.6, d: 2.6, h: 1.4, tone: "neutral" },
+		{ kind: "box", x: -2.9, y: 0.3, z: 0.5, w: 2.6, d: 2.6, h: 1.8, tone: "neutral" },
+		{ kind: "slot", x: 0.3, y: 0.3, z: 0.5, w: 2.6, d: 2.6 },
+		{ kind: "guide", x: 0.3, y: 2.9, z1: 0.5, z2: 3.5, float: true },
+		{ kind: "guide", x: 2.9, y: 0.3, z1: 0.5, z2: 3.5, float: true },
+		{ kind: "box", x: 0.3, y: 0.3, z: 3.5, w: 2.6, d: 2.6, h: 1.2, tone: "accent", float: true },
+	],
+};
+---
+
+<svg
+	class:list={["iso", className]}
+	viewBox="0 0 240 190"
+	style={`--drop: ${drop}px; --pitch-x: ${(pitch * cos30 * unit).toFixed(1)}px; --pitch-y: ${pitch * 0.5 * unit}px`}
+	role="presentation"
+	aria-hidden="true"
+>
+	<defs>
+		<pattern id={`hatch-${scene}`} width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+			<line x1="0" y1="0" x2="0" y2="3" class="hatch-line"></line>
+		</pattern>
+	</defs>
+	{
+		scenes[scene].map((shape) => {
+			if (shape.kind === "box") {
+				const f = faces(shape);
+				return (
+					<g
+						class:list={["box", shape.tone, shape.motion && `motion-${shape.motion}`, { float: shape.float }]}
+					>
+						<polygon points={f.left} />
+						<polygon points={f.right} />
+						<polygon points={f.top} />
+						{shape.tone === "accent" && (
+							<polygon class="hatch" points={f.top} style={`fill: url(#hatch-${scene})`} />
+						)}
+					</g>
+				);
+			}
+			if (shape.kind === "glass-back") {
+				return (
+					<g class="glass">
+						{hidden(shape).map((edge) => (
+							<polyline class="back-edge" points={edge} />
+						))}
+					</g>
+				);
+			}
+			if (shape.kind === "glass") {
+				const f = faces(shape);
+				return (
+					<g class="glass">
+						<polygon points={f.left} />
+						<polygon points={f.right} />
+						<polygon points={f.top} />
+					</g>
+				);
+			}
+			if (shape.kind === "beam") {
+				const { x, y, d, h } = shape;
+				return <polygon class="beam" points={path([x, y, 0], [x, y + d, 0], [x, y + d, h], [x, y, h])} />;
+			}
+			if (shape.kind === "slot") {
+				const { x, y, z, w, d } = shape;
+				return <polygon class="slot" points={path([x, y, z], [x + w, y, z], [x + w, y + d, z], [x, y + d, z])} />;
+			}
+			return (
+				<polyline
+					class:list={["guide", shape.motion && `motion-${shape.motion}`, { float: shape.float }]}
+					points={path([shape.x, shape.y, shape.z1], [shape.x, shape.y, shape.z2])}
+				/>
+			);
+		})
+	}
+</svg>
+
+<style>
+	.iso {
+		display: block;
+		width: 100%;
+		height: auto;
+		overflow: visible;
+		stroke-linejoin: round;
+		stroke-linecap: round;
+	}
+	.iso :is(polygon, polyline, line) {
+		vector-effect: non-scaling-stroke;
+		stroke-width: 1;
+	}
+
+	/*
+	 * Line art in two colors. Faces are painted in the card color so they
+	 * hide the lines behind them, and only the edges read. The accent marks
+	 * what each card is about.
+	 */
+	.box polygon {
+		fill: var(--bg-surface);
+		stroke: var(--fg-muted);
+	}
+	.accent polygon {
+		stroke: var(--fg-accent);
+	}
+	.ghost polygon {
+		stroke: color-mix(in oklab, var(--fg-muted) 70%, transparent);
+		stroke-dasharray: 3 3;
+	}
+	.box .hatch {
+		stroke: none;
+	}
+	.hatch-line {
+		stroke: var(--fg-accent);
+		stroke-width: 0.8;
+		vector-effect: none;
+	}
+
+	.glass polygon {
+		fill: none;
+		stroke: var(--fg-muted);
+	}
+	.glass .back-edge {
+		fill: none;
+		stroke: color-mix(in oklab, var(--fg-muted) 60%, transparent);
+		stroke-dasharray: 3 3;
+	}
+
+	.beam {
+		fill: none;
+		stroke: var(--fg-accent);
+		stroke-dasharray: 6 3;
+	}
+	.slot {
+		fill: none;
+		stroke: var(--fg-accent);
+		stroke-dasharray: 3 3;
+	}
+	.guide {
+		fill: none;
+		stroke: color-mix(in oklab, var(--fg-muted) 70%, transparent);
+		stroke-dasharray: 1 3;
+	}
+
+	/*
+	 * Hovering the card plays each scene's story: the lid closes on the case,
+	 * the conveyor feeds blocks through the scanner, or the module drops into
+	 * its slot.
+	 */
+	.float {
+		transition: transform 500ms var(--spring-smooth);
+	}
+	.guide.float {
+		transition-property: opacity;
+		transition-duration: 200ms;
+	}
+
+	/*
+	 * The conveyor is declared paused, so at rest it shows its first frame,
+	 * which is the static drawing. Hover runs it, and leaving freezes it in
+	 * place instead of snapping back. One cycle: the note floats away, the
+	 * blocks advance one step, the block leaving the scanner turns solid, and
+	 * a new note rises from it.
+	 */
+	.iso {
+		--cycle: 2.6s;
+	}
+	:is(.motion-move, .motion-exit, .motion-enter, .motion-cross) {
+		animation: iso-conveyor var(--cycle) infinite paused;
+	}
+	.motion-exit {
+		animation:
+			iso-conveyor var(--cycle) infinite paused,
+			iso-exit var(--cycle) infinite paused;
+	}
+	.motion-enter {
+		opacity: 0;
+		animation:
+			iso-conveyor var(--cycle) infinite paused,
+			iso-enter var(--cycle) infinite paused;
+	}
+	.motion-cross polygon {
+		animation: iso-cross var(--cycle) infinite paused;
+	}
+	.motion-note {
+		animation: iso-note var(--cycle) infinite paused;
+	}
+	@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+		:global(.feature:hover) .box.float {
+			transform: translateY(var(--drop));
+		}
+		:global(.feature:hover) .guide.float {
+			opacity: 0;
+		}
+		:global(.feature:hover) :is([class*="motion-"], .motion-cross polygon) {
+			animation-play-state: running;
+		}
+	}
+
+	@keyframes iso-conveyor {
+		0%,
+		12% {
+			transform: translate(0, 0);
+			animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+		}
+		55%,
+		100% {
+			transform: translate(var(--pitch-x), var(--pitch-y));
+		}
+	}
+	@keyframes iso-exit {
+		0%,
+		12% {
+			opacity: 1;
+		}
+		50%,
+		100% {
+			opacity: 0;
+		}
+	}
+	@keyframes iso-enter {
+		0%,
+		18% {
+			opacity: 0;
+		}
+		55%,
+		100% {
+			opacity: 1;
+		}
+	}
+	/* The crossing block clears the scanner near the end of its move. */
+	@keyframes iso-cross {
+		0%,
+		40% {
+			stroke: color-mix(in oklab, var(--fg-muted) 70%, transparent);
+			stroke-dasharray: 3 3;
+		}
+		52%,
+		100% {
+			stroke: var(--fg-muted);
+			stroke-dasharray: 3 0;
+		}
+	}
+	@keyframes iso-note {
+		0%,
+		6% {
+			opacity: 1;
+			transform: translateY(0);
+		}
+		20%,
+		56% {
+			opacity: 0;
+			transform: translateY(-10px);
+		}
+		58% {
+			opacity: 0;
+			transform: translateY(12px);
+			animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+		}
+		76%,
+		100% {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+</style>

@@ -1,131 +1,96 @@
 ---
+import Icon from "./ui/Icon.astro";
+import { buttonVariants } from "./ui/button";
 import { withBase } from "@/lib/withBase";
+
+const columns = [
+	{
+		heading: "Socials",
+		links: [
+			{ label: "GitHub", href: "https://github.com/zingolabs", external: true },
+			{ label: "Twitter", href: "#" },
+			{ label: "Discord", href: "#" },
+		],
+	},
+	{
+		heading: "Resources",
+		links: [
+			{ label: "Download", href: withBase("/zingo/download") },
+			{ label: "Blog", href: withBase("/zingo/blog") },
+			{ label: "Support", href: withBase("/support") },
+		],
+	},
+	{
+		heading: "Legal",
+		links: [
+			{ label: "Privacy Policy", href: withBase("/privacy-policy") },
+			{ label: "Terms of Service", href: "#" },
+			{ label: "Cookie Policy", href: "#" },
+		],
+	},
+];
 ---
 
-<footer class="py-8 relative z-10" style={{ backgroundColor: "#1B1B1B" }}>
-	{/* Curved divider — the page dips down into the dark footer. */}
-	<div
-		class="pointer-events-none absolute inset-x-0 top-0 -translate-y-full overflow-hidden leading-[0]"
-		aria-hidden="true"
-	>
-		<svg
-			class="block h-12 w-full md:h-16"
-			viewBox="0 0 1200 90"
-			preserveAspectRatio="none"
-		>
-			<defs>
-				<linearGradient id="footer-divider" x1="0" y1="0" x2="0" y2="1">
-					<stop offset="0" stop-color="#272727"></stop>
-					<stop offset="1" stop-color="#1B1B1B"></stop>
-				</linearGradient>
-			</defs>
-			<path
-				d="M0,90 L0,14 Q600,84 1200,14 L1200,90 Z"
-				fill="url(#footer-divider)"></path>
-		</svg>
-	</div>
-	<div class="container mx-auto px-4">
-		<div
-			class="flex flex-col lg:flex-row items-start lg:items-center justify-between space-y-6 md:space-y-0"
-		>
-			<div class="flex flex-col space-y-2">
-				<span class="font-serif text-primary text-8xl md:text-9xl">
-					ZING!
-				</span>
-				<p class="text-base text-primary font-medium">
-					Building shielded tech. A Zcash app from{" "}
-					<a
-						href={withBase("/")}
-						class="underline underline-offset-2"
-						style={{ color: "#93FE3D" }}
-					>
-						Zingolabs
-					</a>
-				</p>
-				<p class="text-sm font-medium text-primary/35">
-					Copyright © 2025 Zingolabs. All rights reserved.
-				</p>
-			</div>
-
-			<div
-				class="flex flex-col lg:flex-row space-y-6 md:space-y-0 md:space-x-12"
-			>
-				{/* Socials Category */}
-				<div class="flex flex-col space-y-3">
-					<h5 class="text-sm font-medium text-gray-300 tracking-wider">
-						Socials
-					</h5>
-					<div class="flex flex-col space-y-1">
-						<a
-							href="https://github.com/zingolabs"
-							rel="noopener noreferrer"
-							class="text-gray-400 hover:text-white transition-colors text-base flex items-center space-x-2 font-medium"
-						>
-							<!-- <Github class="w-4 h-4" /> -->
-							<span>GitHub</span>
-						</a>
-						<a
-							href="#"
-							rel="noopener noreferrer"
-							class="text-gray-400 hover:text-white transition-colors text-base flex items-center space-x-2 font-medium"
-						>
-							<!-- <Twitter class="w-4 h-4" /> -->
-							<span>Twitter</span>
-						</a>
-						<a
-							href="#"
-							rel="noopener noreferrer"
-							class="text-gray-400 hover:text-white transition-colors text-base flex items-center space-x-2 font-medium"
-						>
-							<!-- <Discord class="w-4 h-4" /> -->
-							<span>Discord</span>
-						</a>
+<footer class="relative z-10 mt-auto border-t border-(--hairline) bg-(--bg-chrome)">
+	<div class="mx-auto grid max-w-6xl gap-12 px-6 pt-16 pb-12 md:grid-cols-[1fr_auto] md:px-8">
+		<div class="grid grid-cols-2 gap-10 sm:grid-cols-3">
+			{
+				columns.map((column) => (
+					<div>
+						<h2 class="text-lg font-semibold tracking-normal">{column.heading}</h2>
+						<ul class="mt-4 space-y-2.5 text-base">
+							{column.links.map((link) => (
+								<li>
+									<a
+										href={link.href}
+										{...(link.external && { target: "_blank", rel: "noopener noreferrer" })}
+										class="text-muted-foreground transition-colors duration-200 hover:text-foreground"
+									>
+										{link.label}
+									</a>
+								</li>
+							))}
+						</ul>
 					</div>
-				</div>
-
-				{/* Resources Category */}
-				<div class="flex flex-col space-y-3">
-					<h5 class="text-sm font-medium text-gray-300 tracking-wider">
-						Resources
-					</h5>
-					<div class="flex flex-col space-y-1">
-						<a
-							href={withBase("/support")}
-							rel="noopener noreferrer"
-							class="text-gray-400 hover:text-white transition-colors text-base flex items-center space-x-2 font-medium"
-						>
-							<span>Support</span>
-						</a>
-					</div>
-				</div>
-
-				{/* Legal Category */}
-				<div class="flex flex-col space-y-3">
-					<h5 class="text-sm font-medium text-gray-300 tracking-wider">
-						Legal
-					</h5>
-					<div class="flex flex-col space-y-1">
-						<a
-							href={withBase("/privacy-policy")}
-							class="text-gray-400 hover:text-white transition-colors text-base font-medium"
-						>
-							Privacy Policy
-						</a>
-						<a
-							href="#"
-							class="text-gray-400 hover:text-white transition-colors text-base font-medium"
-						>
-							Terms of Service
-						</a>
-						<a
-							href="#"
-							class="text-gray-400 hover:text-white transition-colors text-base font-medium"
-						>
-							Cookie Policy
-						</a>
-					</div>
-				</div>
-			</div>
+				))
+			}
 		</div>
+
+		<div class="max-w-xs">
+			<h2 class="text-lg font-semibold tracking-normal">Get Zingo</h2>
+			<p class="mt-4 text-base leading-relaxed text-muted-foreground">
+				A shielded Zcash wallet for iOS and Android, built by Zingolabs.
+			</p>
+			<a
+				href={withBase("/zingo/download")}
+				class={buttonVariants({ variant: "inverse", className: "mt-5 w-full" })}
+			>
+				Download
+			</a>
+		</div>
+	</div>
+
+	<div
+		class="mx-auto flex max-w-6xl flex-col gap-6 border-t border-(--hairline) px-6 py-8 sm:flex-row sm:items-center sm:justify-between md:px-8"
+	>
+		<div class="flex items-center gap-4">
+			<a href={withBase("/zingo")} class="flex items-center gap-2 font-serif text-xl leading-none">
+				<Icon viewBox="0 0 36 36" name="zingo" variant="solid" size={32} />
+				ZINGO
+			</a>
+			<span class="h-6 w-px bg-(--hairline)" aria-hidden="true"></span>
+			<span class="text-sm leading-none text-muted-foreground">
+				Copyright © 2025 <a href={withBase("/")} class="hover:text-foreground">Zingolabs</a>
+			</span>
+		</div>
+		<a
+			href="https://github.com/zingolabs"
+			target="_blank"
+			rel="noopener noreferrer"
+			class="text-muted-foreground transition-colors duration-200 hover:text-foreground"
+		>
+			<span class="sr-only">Zingolabs on GitHub</span>
+			<Icon name="github" variant="outline" class="size-6" />
+		</a>
 	</div>
 </footer>

@@ -2,7 +2,6 @@
 import BaseHead from "@/components/BaseHead.astro";
 import Footer from "@/components/Footer.astro";
 import Header from "@/components/Header.astro";
-import Background from "@/components/ui/Background/background.astro";
 import { SITE_TITLE } from "@/consts";
 import "@/styles/global.css";
 
@@ -128,7 +127,6 @@ const timeline = sections.map((s, i) => ({
 		/>
 	</head>
 	<body class="flex min-h-dvh flex-col">
-		<Background />
 		<Header />
 		<main
 			class="mx-auto w-full max-w-3xl flex-grow px-6 pt-20 pb-24 md:pt-28"
@@ -138,7 +136,7 @@ const timeline = sections.map((s, i) => ({
 					Privacy Policy
 				</h1>
 				<p
-					class="animate-rise mt-3 text-sm font-medium text-gray-500"
+					class="animate-rise mt-3 text-sm font-medium text-muted-foreground"
 					style="animation-delay:80ms"
 				>
 					Last updated {lastUpdated}
@@ -179,7 +177,7 @@ const timeline = sections.map((s, i) => ({
 	}
 	.policy p {
 		margin-bottom: 0.75rem;
-		color: var(--color-gray-600);
+		color: var(--color-muted-foreground);
 		font-size: 1.0625rem;
 		line-height: 1.7;
 	}

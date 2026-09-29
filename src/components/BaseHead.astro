@@ -20,6 +20,7 @@ const { title, description, image = FallbackImage } = Astro.props;
 <!-- Global Metadata -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="theme-color" content="#060b12" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link
@@ -37,13 +38,6 @@ const { title, description, image = FallbackImage } = Astro.props;
 </script>
 
 <!-- Font preloads -->
-<link
-	rel="preload"
-	href="/fonts/Sentient-Bold.woff2"
-	as="font"
-	type="font/woff2"
-	crossorigin
-/>
 <link
 	rel="preload"
 	href="/fonts/RubikGlitch-Regular.ttf"

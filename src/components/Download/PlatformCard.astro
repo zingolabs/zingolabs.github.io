@@ -18,7 +18,9 @@ const { store, apkLabel } = platform[track];
 const qrOptions = {
 	margin: 1,
 	type: "svg" as const,
-	color: { dark: "#000000", light: "#ffffff" },
+	// Scanners expect dark modules on a light field, so this is bg-canvas on
+	// fg-default. CSS variables can't reach the generated SVG.
+	color: { dark: "#060b12", light: "#c0cbdc" },
 };
 const qr = isLive(store.url)
 	? await QRCode.toString(store.url, qrOptions)
@@ -26,7 +28,7 @@ const qr = isLive(store.url)
 ---
 
 <div
-	class="flex flex-col items-center gap-5 rounded-2xl border border-primary/30 bg-white/50 p-6 md:p-8 backdrop-blur-sm"
+	class="flex flex-col items-center gap-5 rounded-2xl border border-border bg-card/70 p-6 md:p-8 backdrop-blur-sm"
 >
 	<h2 class="text-2xl font-black">{platform.name}</h2>
 
@@ -35,7 +37,7 @@ const qr = isLive(store.url)
 		<div class="md:hidden">
 			{
 				!isLive(store.url) ? (
-					<span class="inline-flex h-11 items-center rounded-md border border-foreground/15 px-5 text-sm font-medium text-muted-foreground">
+					<span class="inline-flex h-11 items-center rounded-md border border-border px-5 text-sm font-medium text-muted-foreground">
 						Coming soon
 					</span>
 				) : store.badge ? (
@@ -66,15 +68,15 @@ const qr = isLive(store.url)
 			{
 				qr ? (
 					<>
-						<div class="rounded-xl bg-white p-3 shadow-sm [&>svg]:size-44">
+						<div class="rounded-xl bg-(--fg-default) p-3 [&>svg]:size-44">
 							<Fragment set:html={qr} />
 						</div>
-						<span class="font-medium text-gray-500 text-sm">
+						<span class="font-medium text-muted-foreground text-sm">
 							{store.scanLabel}
 						</span>
 					</>
 				) : (
-					<div class="flex size-[200px] flex-col items-center justify-center rounded-xl border border-dashed border-foreground/20 text-sm font-medium text-muted-foreground">
+					<div class="flex size-[200px] flex-col items-center justify-center rounded-xl border border-dashed border-border text-sm font-medium text-muted-foreground">
 						Coming soon
 					</div>
 				)
