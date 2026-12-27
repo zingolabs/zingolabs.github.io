@@ -5,7 +5,7 @@ import Header from "@/components/Header.astro";
 import { SITE_TITLE } from "@/consts";
 import "@/styles/global.css";
 
-const lastUpdated = "June 29, 2026";
+const lastUpdated = "December 27, 2026";
 
 type Para = { lead?: string; text: string };
 type Section = { heading: string; paras: Para[] };
@@ -38,6 +38,10 @@ const sections: Section[] = [
 			{
 				lead: "Support emails (user-initiated):",
 				text: " if you write to support, we receive only the information you include, solely to respond.",
+			},
+			{
+				lead: "Website:",
+				text: " the zingolabs.org website doesn’t use cookies or tracking tools.",
 			},
 		],
 	},
