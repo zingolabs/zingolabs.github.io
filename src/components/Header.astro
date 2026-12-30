@@ -13,11 +13,18 @@ import { withBase } from "@/lib/withBase";
 			Zingo
 		</a>
 		<div class="flex items-center gap-1 text-base font-medium leading-none md:gap-2">
+			{/* A fourth link doesn't fit on a phone, where the footer has the blog. */}
 			<a
 				href={withBase("/zingo/blog")}
-				class="rounded-full px-2 py-2 text-muted-foreground md:px-3 transition-colors duration-200 hover:text-foreground"
+				class="hidden rounded-full px-2 py-2 text-muted-foreground md:px-3 transition-colors duration-200 hover:text-foreground sm:inline-flex"
 			>
 				Blog
+			</a>
+			<a
+				href={withBase("/zingo/help/")}
+				class="rounded-full px-2 py-2 text-muted-foreground md:px-3 transition-colors duration-200 hover:text-foreground"
+			>
+				Help
 			</a>
 			<a
 				href={withBase("/support")}
@@ -31,7 +38,7 @@ import { withBase } from "@/lib/withBase";
 				rel="noopener noreferrer"
 				class="hidden rounded-full p-2 text-muted-foreground transition-colors duration-200 hover:text-foreground sm:inline-flex"
 			>
-				<span class="sr-only">Zingolabs on GitHub</span>
+				<span class="sr-only">ZingoLabs on GitHub</span>
 				<Icon name="github" variant="outline" class="size-5" />
 			</a>
 			<Link href={withBase("/zingo/download")} variant="inverse" size="sm" className="ml-1 h-10">

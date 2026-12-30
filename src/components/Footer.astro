@@ -18,13 +18,13 @@ const columns = [
 			{ label: "Download", href: withBase("/zingo/download") },
 			{ label: "Blog", href: withBase("/zingo/blog") },
 			{ label: "Support", href: withBase("/support") },
+			{ label: "Help", href: withBase("/zingo/help/") },
 		],
 	},
 	{
 		heading: "Legal",
 		links: [
 			{ label: "Privacy Policy", href: withBase("/privacy-policy") },
-			{ label: "Terms of Service", href: "#" },
 		],
 	},
 ];
@@ -58,7 +58,7 @@ const columns = [
 		<div class="max-w-xs">
 			<h2 class="text-lg font-semibold tracking-normal">Get Zingo</h2>
 			<p class="mt-4 text-base leading-relaxed text-muted-foreground">
-				A shielded Zcash wallet for iOS and Android, built by Zingolabs.
+				A shielded Zcash wallet for iOS, Android and desktop, built by ZingoLabs.
 			</p>
 			<a
 				href={withBase("/zingo/download")}
@@ -79,7 +79,7 @@ const columns = [
 			</a>
 			<span class="h-6 w-px bg-(--hairline)" aria-hidden="true"></span>
 			<span class="text-sm leading-none text-muted-foreground">
-				Copyright © 2025 <a href={withBase("/")} class="hover:text-foreground">Zingolabs</a>
+				Copyright © 2025 <a href={withBase("/")} class="hover:text-foreground">ZingoLabs</a>
 			</span>
 		</div>
 		<a
@@ -88,7 +88,7 @@ const columns = [
 			rel="noopener noreferrer"
 			class="text-muted-foreground transition-colors duration-200 hover:text-foreground"
 		>
-			<span class="sr-only">Zingolabs on GitHub</span>
+			<span class="sr-only">ZingoLabs on GitHub</span>
 			<Icon name="github" variant="outline" class="size-6" />
 		</a>
 	</div>

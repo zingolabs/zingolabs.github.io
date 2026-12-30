@@ -1,0 +1,12 @@
+---
+import Redirect from "@/components/Redirect.astro";
+
+// The RSS feed linked to these two posts here. Newer posts never had this address.
+export function getStaticPaths() {
+	return ["inside-zingo-development", "zingo-nym"].map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+---
+
+<Redirect to={`/zingo/blog/${slug}/`} />

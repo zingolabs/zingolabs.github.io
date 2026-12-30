@@ -5,6 +5,7 @@ import Header from "@/components/Header.astro";
 import { SITE_TITLE } from "@/consts";
 import "@/styles/global.css";
 import Background from "@/components/ui/Background/background.astro";
+import DesktopCard from "@/components/Download/DesktopCard.astro";
 import PlatformCard from "@/components/Download/PlatformCard.astro";
 import { platforms } from "@/data/downloads";
 import { getApkLinks, RELEASES_URL } from "@/data/releases";
@@ -19,7 +20,7 @@ const apk = await getApkLinks();
 	<head>
 		<BaseHead
 			title={`Download · ${SITE_TITLE}`}
-			description="Download the latest stable release of Zingo for iOS and Android."
+			description="Download the latest stable release of Zingo for iOS, Android, Windows, macOS and Linux."
 		/>
 	</head>
 	<body class="flex flex-col">
@@ -38,7 +39,7 @@ const apk = await getApkLinks();
 				<h5
 					class="animate-rise [animation-delay:80ms] font-medium text-foreground/80 text-lg leading-snug max-w-[46ch] [text-wrap:balance]"
 				>
-					The latest stable release for iOS and Android.
+					The latest stable release for iOS, Android and desktop.
 				</h5>
 			</div>
 
@@ -54,6 +55,7 @@ const apk = await getApkLinks();
 						/>
 					))
 				}
+				<DesktopCard />
 			</div>
 
 			<a
