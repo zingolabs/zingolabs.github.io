@@ -1,0 +1,159 @@
+---
+import { helpHref, helpText, type HelpLang } from "@/lib/help";
+import { withBase } from "@/lib/withBase";
+
+interface Props {
+	lang: HelpLang;
+}
+
+const { lang } = Astro.props;
+const text = helpText(lang).search;
+---
+
+<div
+	class="help-search"
+	role="search"
+	data-index={`${helpHref(lang)}search.json`}
+	data-one={text.one}
+	data-many={text.many}
+	data-capped={text.capped}
+>
+	<div class="help-search-box">
+		<svg
+			aria-hidden="true"
+			width="18"
+			height="18"
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="#9AA6C2"
+			stroke-width="2"
+			stroke-linecap="round"
+		>
+			<circle cx="11" cy="11" r="7"></circle>
+			<path d="M20 20l-3.5-3.5"></path>
+		</svg>
+		<label for="help-q" class="sr-only">{text.label}</label>
+		<input id="help-q" type="search" placeholder={text.placeholder} autocomplete="off" />
+		<button type="button" aria-label={text.clear} hidden>×</button>
+	</div>
+	<div class="help-results" hidden>
+		<p class="count" aria-live="polite"></p>
+		<ul></ul>
+		<p class="none">
+			{text.none}
+			<a href={withBase("/support/")}>{text.noneLink}</a>.
+		</p>
+	</div>
+</div>
+
+<script>
+	interface Entry {
+		question: string;
+		label: string;
+		text: string;
+		href: string;
+	}
+
+	const MAX = 8;
+	const root = document.querySelector<HTMLElement>(".help-search")!;
+	const input = root.querySelector("input")!;
+	const clear = root.querySelector("button")!;
+	const panel = root.querySelector<HTMLElement>(".help-results")!;
+	const count = panel.querySelector<HTMLElement>(".count")!;
+	const list = panel.querySelector("ul")!;
+	const none = panel.querySelector<HTMLElement>(".none")!;
+
+	let loading: Promise<Entry[]> | undefined;
+	function load() {
+		loading ??= fetch(root.dataset.index!)
+			.then((response) => {
+				if (!response.ok) throw new Error(`Help search: ${response.status}`);
+				return response.json();
+			})
+			.catch((error) => {
+				// Forget the failed request, so the next key press tries again.
+				loading = undefined;
+				throw error;
+			});
+		return loading;
+	}
+
+	// The build turns straight quotes into curly ones, people type straight ones.
+	const normalize = (value: string) =>
+		value.toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"');
+
+	/** Matches the start of a word, so "tex" finds "TEX" but not "context". */
+	function hasWord(value: string, word: string) {
+		let at = value.indexOf(word);
+		while (at > 0 && /[\p{L}\p{N}]/u.test(value[at - 1])) at = value.indexOf(word, at + 1);
+		return at >= 0;
+	}
+
+	async function search() {
+		const query = input.value;
+		const words = normalize(query).split(/\s+/).filter(Boolean);
+		clear.hidden = !query;
+		if (!words.length) {
+			panel.hidden = true;
+			return;
+		}
+
+		const entries = await load();
+		// The person kept typing while the answers were loading.
+		if (input.value !== query) return;
+
+		const found = entries
+			.map((entry) => {
+				const question = normalize(entry.question);
+				const text = normalize(entry.text);
+				return {
+					entry,
+					matches: words.every((word) => hasWord(question, word) || hasWord(text, word)),
+					score: words.filter((word) => hasWord(question, word)).length,
+				};
+			})
+			.filter((result) => result.matches)
+			.sort((a, b) => b.score - a.score);
+
+		const { one, many, capped } = root.dataset;
+		const template = found.length === 1 ? one! : found.length > MAX ? capped! : many!;
+		count.textContent = template.replace("{n}", `${found.length}`).replace("{max}", `${MAX}`);
+		count.hidden = !found.length;
+		none.hidden = found.length > 0;
+		list.replaceChildren(
+			...found.slice(0, MAX).map(({ entry }) => {
+				const item = document.createElement("li");
+				const link = document.createElement("a");
+				const label = document.createElement("span");
+				link.href = entry.href;
+				label.textContent = entry.label;
+				link.append(entry.question, label);
+				item.append(link);
+				return item;
+			}),
+		);
+		panel.hidden = false;
+	}
+
+	function reset() {
+		input.value = "";
+		clear.hidden = true;
+		panel.hidden = true;
+	}
+
+	input.addEventListener("focus", () => void load().catch(() => {}));
+	input.addEventListener("input", () => void search().catch(console.error));
+	clear.addEventListener("click", () => {
+		reset();
+		input.focus();
+	});
+	root.addEventListener("keydown", (event) => {
+		if (event.key !== "Escape") return;
+		reset();
+		input.focus();
+	});
+	// A result on the same page only changes the hash, so nothing else closes the list.
+	list.addEventListener("click", (event) => {
+		if ((event.target as HTMLElement).closest("a")) reset();
+	});
+</script>

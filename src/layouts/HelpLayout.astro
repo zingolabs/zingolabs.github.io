@@ -1,0 +1,37 @@
+---
+import BaseHead from "@/components/BaseHead.astro";
+import HelpFooter from "@/components/Help/HelpFooter.astro";
+import HelpHeader from "@/components/Help/HelpHeader.astro";
+import { HELP_LANGS, helpPath, type HelpLang, type TopicSlug } from "@/lib/help";
+import "@/styles/help.css";
+
+interface Props {
+	lang: HelpLang;
+	title: string;
+	description: string;
+	topic?: TopicSlug;
+}
+
+const { lang, title, description, topic } = Astro.props;
+
+const alternates =
+	HELP_LANGS.length > 1
+		? HELP_LANGS.map((code) => ({
+				code,
+				href: new URL(helpPath(code, topic), Astro.site).href,
+			}))
+		: [];
+---
+
+<!doctype html>
+<html lang={lang}>
+	<head>
+		<BaseHead title={title} description={description} />
+		{alternates.map(({ code, href }) => <link rel="alternate" hreflang={code} href={href} />)}
+	</head>
+	<body class="help">
+		<HelpHeader lang={lang} topic={topic} />
+		<slot />
+		<HelpFooter lang={lang} />
+	</body>
+</html>

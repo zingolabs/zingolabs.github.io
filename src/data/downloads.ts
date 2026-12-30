@@ -102,4 +102,12 @@ export const platforms: Platform[] = [
 	},
 ];
 
+export const desktop = {
+	name: "Zingo PC",
+	systems: "Windows, macOS and Linux",
+	releases: { label: "Download Zingo PC", url: "https://github.com/zingolabs/zingo-pc/releases" },
+	macAppStore: { label: "Mac App Store", url: "https://apps.apple.com/app/zingo-pc/id6763584326" },
+	sourceCodeUrl: "https://github.com/zingolabs/zingo-pc",
+};
+
 export const isLive = (url?: string): url is string => !!url && url !== "#";

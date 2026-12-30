@@ -18,4 +18,10 @@ const blog = defineCollection({
 		}),
 });
 
-export const collections = { blog };
+const help = defineCollection({
+	// One file per question, in a folder per language. The file name is the anchor.
+	loader: glob({ base: './src/content/help', pattern: '**/*.md' }),
+	schema: z.object({ question: z.string() }),
+});
+
+export const collections = { blog, help };

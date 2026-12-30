@@ -14,9 +14,16 @@ const base = process.env.PR_PREVIEW_PATH || "/";
 
 // https://astro.build/config
 export default defineConfig({
-	site: "https://zingolabs.github.io",
+	site: "https://zingolabs.org",
 	base,
-	integrations: [mdx(), sitemap(), react()],
+	integrations: [
+		mdx(),
+		// Old addresses that only forward to a new page don't belong in the sitemap.
+		sitemap({
+			filter: (page) => !/^\/(about|blog|zingo\/legacy)\//.test(new URL(page).pathname),
+		}),
+		react(),
+	],
 
 	vite: {
 		plugins: [tailwindcss()],

@@ -1,0 +1,24 @@
+---
+import { withBase } from "@/lib/withBase";
+
+// GitHub Pages can't send real redirects, so an old address keeps a small page
+// that forwards. A config `redirects` entry ignores `base` in PR previews.
+interface Props {
+	to: string;
+}
+
+const target = withBase(Astro.props.to);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta http-equiv="refresh" content={`0; url=${target}`} />
+		<link rel="canonical" href={new URL(target, Astro.site)} />
+		<title>This page has moved</title>
+	</head>
+	<body>
+		<a href={target}>Continue to the new page</a>
+	</body>
+</html>
