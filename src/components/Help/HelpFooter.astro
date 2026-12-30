@@ -1,0 +1,74 @@
+---
+import Icon from "@/components/ui/Icon.astro";
+import { helpHref, helpText, type HelpLang } from "@/lib/help";
+import { withBase } from "@/lib/withBase";
+
+interface Props {
+	lang: HelpLang;
+}
+
+const { lang } = Astro.props;
+const text = helpText(lang);
+
+const columns = [
+	{
+		heading: text.footer.socials,
+		links: [
+			{ label: "GitHub", href: "https://github.com/zingolabs" },
+			{ label: "X", href: "https://x.com/ZingoLabs" },
+			{ label: "Discord", href: "https://discord.com/channels/978714252934258779/1112877040534823023" },
+		],
+	},
+	{
+		heading: text.footer.resources,
+		links: [
+			{ label: text.footer.download, href: withBase("/zingo/download/") },
+			{ label: text.nav.blog, href: withBase("/zingo/blog/") },
+			{ label: text.nav.support, href: withBase("/support/") },
+			{ label: text.nav.help, href: helpHref(lang), current: true },
+		],
+	},
+	{
+		heading: text.footer.legal,
+		links: [{ label: text.footer.privacyPolicy, href: withBase("/privacy-policy/") }],
+	},
+];
+---
+
+<footer class="help-footer">
+	<div class="help-footer-inner">
+		<div class="help-footer-columns">
+			{
+				columns.map((column) => (
+					<div>
+						<h2>{column.heading}</h2>
+						<ul>
+							{column.links.map((link) => (
+								<li>
+									<a href={link.href} class:list={{ current: link.current }}>
+										{link.label}
+									</a>
+								</li>
+							))}
+						</ul>
+					</div>
+				))
+			}
+			<div class="help-get">
+				<h2>{text.footer.getZingo}</h2>
+				<p>{text.footer.pitch}</p>
+				<a href={withBase("/zingo/download/")} class="help-button small">{text.footer.download}</a>
+			</div>
+		</div>
+		<div class="help-footer-end">
+			<div class="help-copyright">
+				<Icon viewBox="0 0 36 36" name="zingo" variant="solid" size={30} />
+				<span class="name">Zingo</span>
+				<span class="line">Copyright © 2026 ZingoLabs</span>
+			</div>
+			<a href="https://github.com/zingolabs" aria-label={text.footer.github}>
+				<Icon name="github" variant="outline" size={22} />
+			</a>
+		</div>
+	</div>
+</footer>

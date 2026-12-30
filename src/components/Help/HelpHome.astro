@@ -1,0 +1,125 @@
+---
+import HelpLayout from "@/layouts/HelpLayout.astro";
+import { helpHref, helpText, TOPICS, type HelpLang } from "@/lib/help";
+import { withBase } from "@/lib/withBase";
+
+interface Props {
+	lang: HelpLang;
+}
+
+const { lang } = Astro.props;
+const { home, topics } = helpText(lang);
+
+const dangers = [
+	{
+		...home.safety.bank,
+		href: helpHref(lang, "safety", "banks"),
+		icon: ["M3 10l9-6 9 6", "M5 10v8M19 10v8M9.5 10v8M14.5 10v8M3 20h18"],
+	},
+	{
+		...home.safety.frozen,
+		href: helpHref(lang, "safety", "frozen"),
+		icon: ["M7 11h10a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2z", "M8 11V8a4 4 0 0 1 7.5-2"],
+	},
+	{
+		...home.safety.tracked,
+		href: helpHref(lang, "safety", "privacy"),
+		icon: ["M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z", "M4 4l16 16"],
+	},
+	{
+		...home.safety.phone,
+		href: helpHref(lang, "backup"),
+		icon: ["M12 15a4 4 0 1 1-8 0 4 4 0 0 1 8 0z", "M11 12l9-9M17 6l3 3M15 8l2 2"],
+		highlight: true,
+	},
+];
+---
+
+<HelpLayout lang={lang} title={home.title} description={home.description}>
+	<main class="help-home">
+		<h1 class="sr-only">{home.heading}</h1>
+
+		<a href={helpHref(lang, "swapping")} class="help-banner">
+			<span class="tag">{home.badge}</span>
+			<span class="text">{home.banner}</span>
+			<span class="arrow" aria-hidden="true">›</span>
+		</a>
+
+		<section class="help-safety" aria-labelledby="safe">
+			<div class="help-safety-top">
+				<div class="help-safety-intro">
+					<p class="eyebrow">{home.safety.eyebrow}</p>
+					<h2 id="safe">{home.safety.title}</h2>
+					<p class="text">{home.safety.text}</p>
+				</div>
+				<a href={helpHref(lang, "safety")} class="help-button">
+					{home.safety.button} <span aria-hidden="true">›</span>
+				</a>
+			</div>
+			<div class="help-dangers">
+				{
+					dangers.map((danger) => (
+						<a href={danger.href} class:list={["help-card", { highlight: danger.highlight }]}>
+							<svg
+								aria-hidden="true"
+								width="28"
+								height="28"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="#8EDB8B"
+								stroke-width="1.8"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							>
+								{danger.icon.map((d) => <path d={d}></path>)}
+							</svg>
+							<h3>{danger.title}</h3>
+							<p>{danger.text}</p>
+						</a>
+					))
+				}
+			</div>
+		</section>
+
+		<section class="help-block" aria-labelledby="topics">
+			<h2 id="topics">{home.topicsTitle}</h2>
+			<div class="help-topics">
+				{
+					TOPICS.map((topic) => (
+						<a href={helpHref(lang, topic)} class="help-card tight">
+							<h3>
+								{topics[topic].label}
+								{topic === "swapping" && <span class="new">{home.badge}</span>}
+							</h3>
+							<p>{topics[topic].card}</p>
+						</a>
+					))
+				}
+			</div>
+		</section>
+
+		<section class="help-block" aria-labelledby="popular">
+			<h2 id="popular">{home.popularTitle}</h2>
+			<ul class="help-popular">
+				{
+					home.popular.map(({ question, topic, id }) => (
+						<li>
+							<a href={helpHref(lang, topic, id)}>
+								<span>{question}</span>
+								<span class="arrow" aria-hidden="true">›</span>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</section>
+
+		<section class="help-contact">
+			<div>
+				<h2>{home.contact.title}</h2>
+				<p>{home.contact.text}</p>
+			</div>
+			<a href={withBase("/support/")} class="help-button">{home.contact.button}</a>
+		</section>
+	</main>
+</HelpLayout>
