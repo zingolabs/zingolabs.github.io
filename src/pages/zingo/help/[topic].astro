@@ -1,0 +1,16 @@
+---
+import HelpTopicPage from "@/components/Help/HelpTopicPage.astro";
+import { TOPICS, type TopicSlug } from "@/lib/help";
+
+export function getStaticPaths() {
+	return TOPICS.map((topic) => ({ params: { topic }, props: { topic } }));
+}
+
+interface Props {
+	topic: TopicSlug;
+}
+
+const { topic } = Astro.props;
+---
+
+<HelpTopicPage lang="en" topic={topic} />

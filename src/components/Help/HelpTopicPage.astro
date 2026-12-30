@@ -1,0 +1,105 @@
+---
+import HelpLayout from "@/layouts/HelpLayout.astro";
+import { helpHref, helpText, TOPICS, type HelpLang, type TopicSlug } from "@/lib/help";
+import { getQuestion } from "@/lib/helpContent";
+import { withBase } from "@/lib/withBase";
+
+interface Props {
+	lang: HelpLang;
+	topic: TopicSlug;
+}
+
+const { lang, topic } = Astro.props;
+const text = helpText(lang);
+const page = text.topics[topic];
+
+const sections = await Promise.all(
+	page.sections.map(async (section) => ({
+		...section,
+		// Without a section title above them, the questions are the second level.
+		Heading: section.title ? ("h3" as const) : ("h2" as const),
+		items: await Promise.all(section.questions.map((id) => getQuestion(lang, id))),
+	})),
+);
+---
+
+<HelpLayout lang={lang} title={page.title} description={page.description} topic={topic}>
+	<div class="help-topic">
+		<nav class="help-breadcrumb" aria-label={text.topicPage.breadcrumb}>
+			<a href={helpHref(lang)}>{text.nav.help}</a>
+			<span aria-hidden="true">›</span>
+			<span aria-current="page">{page.label}</span>
+		</nav>
+
+		<div class="help-topic-intro">
+			<h1>{page.heading}</h1>
+			<p>{page.intro}</p>
+		</div>
+
+		<div class="help-topic-body">
+			<nav class="help-topic-nav" aria-labelledby="help-topics">
+				<h2 id="help-topics">{text.topicPage.topics}</h2>
+				{
+					TOPICS.map((slug) => (
+						<a href={helpHref(lang, slug)} aria-current={slug === topic ? "page" : undefined}>
+							{text.topics[slug].label}
+						</a>
+					))
+				}
+				<a href={helpHref(lang)} class="back">
+					<span aria-hidden="true">‹</span> {text.topicPage.back}
+				</a>
+			</nav>
+
+			<main class="help-topic-main">
+				{
+					sections.map(({ id, title, lead, items, Heading }, sectionIndex) => (
+						<section class="help-questions" id={id}>
+							{title && <h2>{title}</h2>}
+							{lead && <p>{lead}</p>}
+							<div class="list">
+								{items.map((item, index) => (
+									<details id={item.id} open={sectionIndex === 0 && index === 0}>
+										<summary>
+											<Heading>{item.question}</Heading>
+										</summary>
+										<div class="help-answer" set:html={item.html} />
+									</details>
+								))}
+							</div>
+						</section>
+					))
+				}
+
+				{
+					page.notice && (
+						<section class="help-notice">
+							<h2>{page.notice.title}</h2>
+							<p>{page.notice.text}</p>
+						</section>
+					)
+				}
+
+				<section class="help-topic-end">
+					<p>{text.topicPage.notFound}</p>
+					<a href={withBase("/support/")} class="help-button">{text.topicPage.contact}</a>
+				</section>
+			</main>
+		</div>
+	</div>
+</HelpLayout>
+
+<script>
+	const questions = document.querySelectorAll<HTMLDetailsElement>(".help-questions details");
+
+	// A closed question has no visible answer, so a link to it has to open it.
+	function openLinkedQuestion() {
+		const target = document.getElementById(location.hash.slice(1));
+		if (!(target instanceof HTMLDetailsElement)) return;
+		for (const question of questions) question.open = question === target;
+		target.scrollIntoView({ block: "start" });
+	}
+
+	openLinkedQuestion();
+	window.addEventListener("hashchange", openLinkedQuestion);
+</script>

@@ -12,6 +12,23 @@ export const TOPICS = [
 ] as const;
 export type TopicSlug = (typeof TOPICS)[number];
 
+export interface HelpTopic {
+	label: string;
+	/** The line on the topic's card on the Help home. */
+	card: string;
+	title: string;
+	description: string;
+	heading: string;
+	intro: string;
+	notice?: { title: string; text: string };
+	sections: {
+		id?: string;
+		title?: string;
+		lead?: string;
+		questions: string[];
+	}[];
+}
+
 /**
  * The published languages. Adding one takes a text file next to `en.ts` and an
  * entry here. English has no language code in its address, the others do:

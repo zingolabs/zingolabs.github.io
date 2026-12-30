@@ -412,6 +412,330 @@
 	color: #7d879a;
 }
 
+.help-search button {
+	padding: 6px 10px;
+	border-radius: 999px;
+	font-size: 18px;
+	line-height: 1;
+	color: var(--help-dim);
+	cursor: pointer;
+}
+.help-search [hidden] {
+	display: none;
+}
+.help-results {
+	position: absolute;
+	top: calc(100% + 10px);
+	left: 0;
+	display: flex;
+	flex-direction: column;
+	width: max(100%, 420px);
+	max-width: calc(100vw - 48px);
+	max-height: 60vh;
+	overflow: auto;
+	padding: 8px;
+	border: 1px solid #1e2f63;
+	border-radius: 20px;
+	background: #061640;
+	box-shadow: 0 12px 32px rgb(0 0 0 / 0.45);
+}
+.help-results .count {
+	padding: 8px 14px 4px;
+	font-size: 14px;
+	color: var(--help-dim);
+}
+.help-results .none {
+	padding: 14px;
+	color: var(--help-soft);
+}
+.help-results li a {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 12px 14px;
+	border-radius: 12px;
+	font-size: 17px;
+	font-weight: 600;
+	color: var(--help-strong);
+}
+.help-results li a:is(:hover, :focus-visible) {
+	background: #0b1f52;
+}
+.help-results li a:focus-visible {
+	outline-offset: -2px;
+}
+.help-results li span {
+	font-size: 14px;
+	font-weight: 400;
+	color: var(--help-green);
+}
+
+.help-topic {
+	display: flex;
+	flex-direction: column;
+	gap: 32px;
+	max-width: 1168px;
+	margin: 0 auto;
+	padding: 40px 24px 80px;
+}
+.help-breadcrumb {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	font-size: 16px;
+	color: var(--help-dim);
+}
+.help-topic-intro {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	max-width: 760px;
+}
+.help-topic-intro h1 {
+	font-size: clamp(34px, 9vw, 56px);
+	font-weight: 700;
+	line-height: 1.08;
+	letter-spacing: -0.03em;
+	color: var(--help-text);
+}
+.help-topic-intro p {
+	font-size: 20px;
+	line-height: 1.5;
+	color: var(--help-soft);
+}
+.help-topic-body {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 40px;
+}
+.help-topic-nav {
+	display: flex;
+	flex: 1 1 220px;
+	flex-direction: column;
+	gap: 8px;
+	max-width: 260px;
+	font-size: 17px;
+}
+.help-topic-nav h2 {
+	margin-bottom: 6px;
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--help-dim);
+}
+.help-topic-nav a {
+	padding: 12px 18px;
+	border: 1px solid var(--help-line);
+	border-radius: 999px;
+	background: var(--help-card);
+	color: var(--help-text);
+}
+.help-topic-nav a[aria-current] {
+	border-color: #c8d1e3;
+	background: #c8d1e3;
+	font-weight: 600;
+	color: #0a1430;
+}
+.help-topic-nav a.back {
+	margin-top: 10px;
+	border-color: transparent;
+	background: none;
+	font-size: 16px;
+	color: var(--help-green);
+}
+.help-topic-main {
+	display: flex;
+	flex: 999 1 560px;
+	flex-direction: column;
+	gap: 40px;
+	width: auto;
+	min-width: 0;
+	max-width: none;
+	margin: 0;
+	padding: 0;
+}
+.help-questions {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	scroll-margin-top: 130px;
+}
+.help-questions > h2 {
+	font-size: 30px;
+	letter-spacing: -0.02em;
+	color: var(--help-strong);
+}
+.help-questions > p {
+	font-size: 18px;
+	line-height: 1.55;
+	color: var(--help-soft);
+}
+.help-questions .list {
+	overflow: hidden;
+	border: 1px solid var(--help-line);
+	border-radius: 20px;
+	background: var(--help-card);
+}
+.help-questions details {
+	scroll-margin-top: 130px;
+}
+.help-questions details + details {
+	border-top: 1px solid var(--help-line);
+}
+.help-questions summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 20px 24px;
+	list-style: none;
+	cursor: pointer;
+}
+.help-questions summary::-webkit-details-marker {
+	display: none;
+}
+.help-questions summary:focus-visible {
+	border-radius: 20px;
+	outline-offset: -3px;
+}
+.help-questions summary :is(h2, h3) {
+	font-size: 18px;
+	font-weight: 600;
+	color: var(--help-strong);
+}
+.help-questions summary::after {
+	content: "+";
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	background: #131c2a;
+	font-size: 20px;
+	line-height: 1;
+	color: var(--help-green);
+}
+.help-questions details[open] > summary::after {
+	content: "−";
+}
+.help-answer {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 0 24px 22px;
+	font-size: 17px;
+	color: #9aa4b5;
+}
+.help-answer :is(p, li) {
+	line-height: 1.6;
+}
+.help-answer :is(ul, ol) {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding-left: 22px;
+}
+.help-answer ul {
+	list-style: disc;
+}
+.help-answer ol {
+	list-style: decimal;
+}
+.help-answer strong {
+	font-size: inherit;
+	font-weight: 600;
+	color: var(--help-text);
+}
+.help-answer a {
+	color: #7fd87c;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+.help-answer .term {
+	font-weight: 600;
+	color: #e6c46a;
+}
+.help-answer .term.nym {
+	color: #07ff94;
+}
+.help-answer .term.sapling {
+	color: #8dbf7a;
+}
+.help-answer .term.orchard {
+	color: #4e8e96;
+}
+.help-answer .term.ironwood {
+	color: #e4c28f;
+}
+.help-notice {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 24px 28px;
+	border: 1px solid rgb(142 219 139 / 0.45);
+	border-radius: 20px;
+	background:
+		radial-gradient(ellipse 70% 120% at 100% 120%, rgb(47 181 42 / 0.45), transparent 70%),
+		var(--help-card);
+}
+.help-notice h2 {
+	font-size: 22px;
+	color: var(--help-strong);
+}
+.help-notice p {
+	font-size: 17px;
+	line-height: 1.55;
+	color: #9aa4b5;
+}
+.help-topic-end {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding-top: 28px;
+	border-top: 1px solid var(--help-line);
+}
+.help-topic-end p {
+	font-size: 18px;
+	color: var(--help-soft);
+}
+.help-topic-end .help-button {
+	padding: 14px 24px;
+}
+
+/* On small screens the topic list becomes one row that scrolls sideways. */
+@media (max-width: 880px) {
+	.help-topic-body {
+		gap: 24px;
+	}
+	.help-topic-nav {
+		flex: 1 1 100%;
+		flex-direction: row;
+		max-width: none;
+		margin: -12px -24px 0;
+		padding: 4px 24px 6px;
+		overflow-x: auto;
+		scrollbar-width: none;
+		font-size: 15px;
+		white-space: nowrap;
+	}
+	.help-topic-nav h2,
+	.help-topic-nav a.back {
+		display: none;
+	}
+	.help-topic-nav a {
+		flex: none;
+		padding: 9px 16px;
+	}
+	.help-topic-nav a[aria-current] {
+		order: -1;
+	}
+}
 @media (max-width: 900px) {
 	.help-nav {
 		display: none;
@@ -427,6 +751,10 @@
 	}
 	.help-search {
 		flex-basis: 100%;
+		max-width: none;
+	}
+	.help-results {
+		width: 100%;
 		max-width: none;
 	}
 }
