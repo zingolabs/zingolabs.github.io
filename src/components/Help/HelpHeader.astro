@@ -24,11 +24,12 @@ const text = helpText(lang);
 		</div>
 		<HelpSearch lang={lang} />
 		<nav class="help-nav" aria-label={text.nav.main}>
-			<a href={withBase("/zingo/blog/")}>{text.nav.blog}</a>
-			<a href={helpHref(lang)} class="current" aria-current={topic ? "true" : "page"}>
+			<a href={withBase("/zingo/blog/")} class="wide">{text.nav.blog}</a>
+			<a href={helpHref(lang)} class="current wide" aria-current={topic ? "true" : "page"}>
 				{text.nav.help}
 			</a>
 			<a href={withBase("/support/")}>{text.nav.support}</a>
+			<a href={withBase("/zingo/download/")} class="download">{text.footer.download}</a>
 		</nav>
 	</header>
 </div>
