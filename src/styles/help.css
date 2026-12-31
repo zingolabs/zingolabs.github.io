@@ -107,6 +107,9 @@
 	font-weight: 600;
 	color: var(--help-text);
 }
+.help-nav .download {
+	display: none;
+}
 
 .help-search {
 	position: relative;
@@ -738,7 +741,8 @@
 }
 @media (max-width: 900px) {
 	.help-nav {
-		display: none;
+		gap: 18px;
+		font-size: 16px;
 	}
 }
 @media (max-width: 620px) {
@@ -749,12 +753,44 @@
 	.help-word {
 		display: none;
 	}
+	/* The same choices as the phone menu on the rest of the site. */
+	.help-nav {
+		gap: 14px;
+		padding-right: 0;
+	}
+	.help-nav .wide {
+		display: none;
+	}
+	.help-nav .download {
+		display: block;
+		padding: 9px 14px;
+		border-radius: 999px;
+		background: #c8d1e3;
+		font-size: 14px;
+		font-weight: 700;
+		color: #0a1430;
+	}
 	.help-search {
+		order: 1;
 		flex-basis: 100%;
 		max-width: none;
 	}
 	.help-results {
 		width: 100%;
 		max-width: none;
+	}
+}
+@media (max-width: 380px) {
+	.help-brand {
+		gap: 8px;
+	}
+	.help-section {
+		padding-left: 8px;
+	}
+	.help-nav {
+		gap: 10px;
+	}
+	.help-nav .download {
+		padding-inline: 10px;
 	}
 }
