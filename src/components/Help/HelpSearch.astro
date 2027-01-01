@@ -18,6 +18,22 @@ const text = helpText(lang).search;
 	data-many={text.many}
 	data-capped={text.capped}
 >
+	{/* On phones the box stays closed until someone taps this. */}
+	<button type="button" class="open" aria-label={text.label}>
+		<svg
+			aria-hidden="true"
+			width="20"
+			height="20"
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="2"
+			stroke-linecap="round"
+		>
+			<circle cx="11" cy="11" r="7"></circle>
+			<path d="M20 20l-3.5-3.5"></path>
+		</svg>
+	</button>
 	<div class="help-search-box">
 		<svg
 			aria-hidden="true"
@@ -34,7 +50,7 @@ const text = helpText(lang).search;
 		</svg>
 		<label for="help-q" class="sr-only">{text.label}</label>
 		<input id="help-q" type="search" placeholder={text.placeholder} autocomplete="off" />
-		<button type="button" aria-label={text.clear} hidden>×</button>
+		<button type="button" class="clear" aria-label={text.clear} hidden>×</button>
 	</div>
 	<div class="help-results" hidden>
 		<p class="count" aria-live="polite"></p>
@@ -57,7 +73,8 @@ const text = helpText(lang).search;
 	const MAX = 8;
 	const root = document.querySelector<HTMLElement>(".help-search")!;
 	const input = root.querySelector("input")!;
-	const clear = root.querySelector("button")!;
+	const open = root.querySelector<HTMLButtonElement>(".open")!;
+	const clear = root.querySelector<HTMLButtonElement>(".clear")!;
 	const panel = root.querySelector<HTMLElement>(".help-results")!;
 	const count = panel.querySelector<HTMLElement>(".count")!;
 	const list = panel.querySelector("ul")!;
@@ -78,9 +95,14 @@ const text = helpText(lang).search;
 		return loading;
 	}
 
-	// The build turns straight quotes into curly ones, people type straight ones.
+	// People type straight quotes and often leave out accents; the answers have both.
 	const normalize = (value: string) =>
-		value.toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"');
+		value
+			.normalize("NFD")
+			.replace(/\p{M}/gu, "")
+			.toLowerCase()
+			.replace(/[‘’]/g, "'")
+			.replace(/[“”]/g, '"');
 
 	/** Matches the start of a word, so "tex" finds "TEX" but not "context". */
 	function hasWord(value: string, word: string) {
@@ -141,19 +163,31 @@ const text = helpText(lang).search;
 		panel.hidden = true;
 	}
 
-	input.addEventListener("focus", () => void load().catch(() => {}));
-	input.addEventListener("input", () => void search().catch(console.error));
-	clear.addEventListener("click", () => {
+	/** Empties the box. On a phone it also closes it. */
+	function dismiss() {
 		reset();
+		if ("open" in root.dataset) {
+			delete root.dataset.open;
+			open.focus();
+		} else {
+			input.focus();
+		}
+	}
+
+	open.addEventListener("click", () => {
+		root.dataset.open = "";
 		input.focus();
 	});
+	input.addEventListener("focus", () => void load().catch(() => {}));
+	input.addEventListener("input", () => void search().catch(console.error));
+	clear.addEventListener("click", dismiss);
 	root.addEventListener("keydown", (event) => {
-		if (event.key !== "Escape") return;
-		reset();
-		input.focus();
+		if (event.key === "Escape") dismiss();
 	});
 	// A result on the same page only changes the hash, so nothing else closes the list.
 	list.addEventListener("click", (event) => {
-		if ((event.target as HTMLElement).closest("a")) reset();
+		if (!(event.target as HTMLElement).closest("a")) return;
+		reset();
+		delete root.dataset.open;
 	});
 </script>
