@@ -84,18 +84,11 @@
 	font-weight: 600;
 	color: var(--help-text);
 }
-.help-section {
-	padding-left: 12px;
-	border-left: 1px solid #2a3a66;
-	font-size: 20px;
-	font-weight: 600;
-	line-height: 1.2;
-	color: #3cb83a;
-}
 .help-nav {
 	display: flex;
 	align-items: center;
 	gap: 28px;
+	margin-left: 28px;
 	padding-right: 12px;
 	font-size: 18px;
 	white-space: nowrap;
@@ -107,7 +100,43 @@
 	font-weight: 600;
 	color: var(--help-text);
 }
-.help-nav .download {
+.help-download {
+	flex: none;
+	padding: 11px 16px;
+	border-radius: 999px;
+	background: #c8d1e3;
+	font-size: 15px;
+	font-weight: 700;
+	line-height: 18px;
+	color: #0a1430;
+}
+.help-download:hover {
+	color: #0a1430;
+}
+
+.help-langs {
+	display: flex;
+	flex: none;
+	gap: 2px;
+	padding: 3px;
+	border: 1px solid #22305a;
+	border-radius: 999px;
+	background: #0b1a3a;
+}
+.help-langs a {
+	padding: 7px 10px;
+	border-radius: 999px;
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 1;
+	color: var(--help-dim);
+}
+.help-langs a[aria-current] {
+	background: #c8d1e3;
+	color: #0a1430;
+}
+.help-lang-menu,
+.help-search .open {
 	display: none;
 }
 
@@ -116,6 +145,7 @@
 	flex: 1 1 280px;
 	min-width: 0;
 	max-width: 380px;
+	margin-left: auto;
 }
 .help-search-box {
 	display: flex;
@@ -739,58 +769,146 @@
 		order: -1;
 	}
 }
+/*
+ * One row on phones and small tablets, like the menu on the rest of the site:
+ * plain links and icons, and only Download as a button. The blog is in the footer.
+ */
 @media (max-width: 900px) {
+	.help-header {
+		position: relative;
+		gap: 4px;
+		padding: 10px 12px 10px 18px;
+	}
+	.help-word,
+	.help-nav .wide,
+	.help-langs {
+		display: none;
+	}
 	.help-nav {
 		gap: 18px;
+		margin-left: auto;
+		padding-right: 4px;
 		font-size: 16px;
 	}
-}
-@media (max-width: 620px) {
-	.help-header {
-		flex-wrap: wrap;
-		border-radius: 28px;
-	}
-	.help-word {
-		display: none;
-	}
-	/* The same choices as the phone menu on the rest of the site. */
-	.help-nav {
-		gap: 14px;
-		padding-right: 0;
-	}
-	.help-nav .wide {
-		display: none;
-	}
-	.help-nav .download {
-		display: block;
-		padding: 9px 14px;
-		border-radius: 999px;
-		background: #c8d1e3;
+	.help-download {
+		padding-inline: 14px;
 		font-size: 14px;
-		font-weight: 700;
-		color: #0a1430;
 	}
+
 	.help-search {
-		order: 1;
-		flex-basis: 100%;
+		position: static;
+		flex: none;
 		max-width: none;
+	}
+	.help-search .open,
+	.help-lang-menu summary {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		height: 40px;
+		color: var(--help-dim);
+	}
+	.help-search .open {
+		width: 40px;
+		padding: 0;
+	}
+	.help-search:not([data-open]) .help-search-box,
+	.help-search[data-open] .open {
+		display: none;
+	}
+	.help-search[data-open] {
+		flex: 1;
+		margin-left: 8px;
+	}
+	.help-search[data-open] .clear {
+		display: block;
+	}
+	.help-header:has(.help-search[data-open])
+		:is(.help-nav, .help-download, .help-lang-menu) {
+		display: none;
 	}
 	.help-results {
-		width: 100%;
+		left: 0;
+		right: 0;
+		width: auto;
 		max-width: none;
 	}
-}
-@media (max-width: 380px) {
-	.help-brand {
-		gap: 8px;
+
+	.help-lang-menu {
+		display: block;
+		flex: none;
 	}
-	.help-section {
-		padding-left: 8px;
+	.help-lang-menu summary {
+		gap: 5px;
+		padding: 0 6px 0 8px;
+		border-radius: 999px;
+		font-size: 16px;
+		list-style: none;
+		cursor: pointer;
+	}
+	.help-lang-menu summary::-webkit-details-marker {
+		display: none;
+	}
+	.help-lang-menu ul {
+		position: absolute;
+		top: calc(100% + 10px);
+		right: 0;
+		width: 180px;
+		padding: 8px;
+		border: 1px solid #1e2f63;
+		border-radius: 20px;
+		background: #061640;
+		box-shadow: 0 12px 32px rgb(0 0 0 / 0.45);
+	}
+	.help-lang-menu li a {
+		display: block;
+		padding: 12px 14px;
+		border-radius: 12px;
+		font-size: 17px;
+		color: var(--help-strong);
+	}
+	.help-lang-menu a[aria-current] {
+		background: #0b1f52;
+		color: var(--help-green);
+	}
+}
+@media (max-width: 480px) {
+	.help-header {
+		gap: 2px;
+		padding: 10px 8px 10px 12px;
 	}
 	.help-nav {
 		gap: 10px;
+		padding-right: 0;
 	}
-	.help-nav .download {
+	.help-nav,
+	.help-lang-menu summary {
+		font-size: 15px;
+	}
+	.help-search .open {
+		width: 34px;
+	}
+	.help-download {
 		padding-inline: 10px;
+		font-size: 13px;
+	}
+	.help-lang-menu summary {
+		gap: 3px;
+		padding: 0 4px 0 6px;
+	}
+}
+/* Narrow phones: Help goes first, the page itself is the help center. */
+@media (max-width: 374px) {
+	.help-nav .current {
+		display: none;
+	}
+}
+/* The smallest phones: support stays in the footer and under every topic. */
+@media (max-width: 340px) {
+	.help-nav {
+		display: none;
+	}
+	.help-search {
+		margin-left: auto;
 	}
 }

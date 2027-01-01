@@ -1,7 +1,14 @@
 ---
 import HelpSearch from "@/components/Help/HelpSearch.astro";
 import Icon from "@/components/ui/Icon.astro";
-import { helpHref, helpText, type HelpLang, type TopicSlug } from "@/lib/help";
+import {
+	HELP_LANGS,
+	helpHref,
+	helpText,
+	LANG_NAMES,
+	type HelpLang,
+	type TopicSlug,
+} from "@/lib/help";
 import { withBase } from "@/lib/withBase";
 
 interface Props {
@@ -20,16 +27,78 @@ const text = helpText(lang);
 				<Icon viewBox="0 0 36 36" name="zingo" variant="solid" size={34} />
 				<span class="help-word">Zingo</span>
 			</a>
-			<a href={helpHref(lang)} class="help-section">{text.nav.help}</a>
 		</div>
-		<HelpSearch lang={lang} />
 		<nav class="help-nav" aria-label={text.nav.main}>
 			<a href={withBase("/zingo/blog/")} class="wide">{text.nav.blog}</a>
-			<a href={helpHref(lang)} class="current wide" aria-current={topic ? "true" : "page"}>
+			<a href={helpHref(lang)} class="current" aria-current={topic ? "true" : "page"}>
 				{text.nav.help}
 			</a>
 			<a href={withBase("/support/")}>{text.nav.support}</a>
-			<a href={withBase("/zingo/download/")} class="download">{text.footer.download}</a>
 		</nav>
+		<HelpSearch lang={lang} />
+		<a href={withBase("/zingo/download/")} class="help-download">{text.footer.download}</a>
+		{/* Phones get the menu below instead: three languages would not fit there. */}
+		<div class="help-langs" role="group" aria-label="Language / Idioma">
+			{
+				HELP_LANGS.map((code) => (
+					<a
+						href={helpHref(code, topic)}
+						lang={code}
+						hreflang={code}
+						aria-label={LANG_NAMES[code]}
+						aria-current={code === lang ? "true" : undefined}
+					>
+						{code.toUpperCase()}
+					</a>
+				))
+			}
+		</div>
+		<details class="help-lang-menu">
+			<summary aria-label={`Language / Idioma: ${LANG_NAMES[lang]}`}>
+				{lang.toUpperCase()}
+				<svg
+					aria-hidden="true"
+					width="10"
+					height="10"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="3"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				>
+					<path d="M5 9l7 7 7-7"></path>
+				</svg>
+			</summary>
+			<ul>
+				{
+					HELP_LANGS.map((code) => (
+						<li>
+							<a
+								href={helpHref(code, topic)}
+								lang={code}
+								hreflang={code}
+								aria-current={code === lang ? "true" : undefined}
+							>
+								{LANG_NAMES[code]}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</details>
 	</header>
 </div>
+
+<script>
+	const menu = document.querySelector<HTMLDetailsElement>(".help-lang-menu")!;
+
+	document.addEventListener("click", (event) => {
+		if (!menu.contains(event.target as Node)) menu.open = false;
+	});
+	menu.addEventListener("keydown", (event) => {
+		if (event.key !== "Escape" || !menu.open) return;
+		menu.open = false;
+		menu.querySelector("summary")!.focus();
+	});
+</script>

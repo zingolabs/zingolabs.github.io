@@ -1,4 +1,5 @@
 import { en, type HelpText } from "@/data/help/en";
+import { es } from "@/data/help/es";
 import { withBase } from "@/lib/withBase";
 
 export const TOPICS = [
@@ -30,13 +31,15 @@ export interface HelpTopic {
 }
 
 /**
- * The published languages. Adding one takes a text file next to `en.ts` and an
- * entry here. English has no language code in its address, the others do:
+ * The published languages. Adding one takes a text file next to `en.ts`, the
+ * answers in src/content/help/, the pages in src/pages/zingo/help/ and an entry
+ * here and in `LANG_NAMES`. English has no language code in its address, the others do:
  * /zingo/help/swapping/ and /zingo/help/es/swapping/.
  */
-const texts = { en } satisfies Record<string, HelpText>;
+const texts = { en, es } satisfies Record<string, HelpText>;
 export type HelpLang = keyof typeof texts;
 export const HELP_LANGS = Object.keys(texts) as HelpLang[];
+export const LANG_NAMES: Record<HelpLang, string> = { en: "English", es: "Español" };
 
 export function helpText(lang: HelpLang): HelpText {
 	return texts[lang];

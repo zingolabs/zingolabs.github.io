@@ -16,9 +16,13 @@ const { lang, title, description, topic } = Astro.props;
 
 const alternates =
 	HELP_LANGS.length > 1
-		? HELP_LANGS.map((code) => ({
+		? [
+				...HELP_LANGS.map((code) => ({ code: code as string, lang: code })),
+				// For readers of every other language.
+				{ code: "x-default", lang: "en" as const },
+			].map(({ code, lang }) => ({
 				code,
-				href: new URL(helpPath(code, topic), Astro.site).href,
+				href: new URL(helpPath(lang, topic), Astro.site).href,
 			}))
 		: [];
 ---
